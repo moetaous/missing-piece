@@ -11,7 +11,7 @@
 
 export const RELEASE = {
   repo: 'moetaous/missing-piece',
-  published: false,
+  published: true,
   macNotarized: false,
   windowsSigned: false,
 };

@@ -12,11 +12,11 @@
     "OFF": "OFF"
   },
   "game": {
-    "title": "Missing Piece",
-    "bootError": "Bit couldn’t find the level list."
+    "title": "The Missing Spell",
+    "bootError": "Pip couldn’t find the spellbook."
   },
   "cast": {
-    "glim": "Old Glim"
+    "glim": "the Lake Star"
   },
   "common": {
     "map": "map",
@@ -31,35 +31,38 @@
   },
   "title": {
     "line1": "Missing",
-    "line2": "Piece",
-    "wake": "Wake Bit up to start",
-    "language": "Language"
+    "line2": "Spell",
+    "wake": "Wake Pip up to start",
+    "language": "Language",
+    "start": "Start",
+    "changeName": "Change name",
+    "addName": "Add your name",
+    "hello": "Hi, {name}!"
   },
   "map": {
-    "stamp": "fixed",
-    "heading": "Bit’s Fix-It List",
-    "count": "{n} of {total} fixed",
-    "fixed": "{name}, fixed",
+    "stamp": "mended",
+    "heading": "Pip’s Spellbook",
+    "count": "{n} of {total} mended",
+    "fixed": "{name}, mended",
     "notYet": "{name}, not yet",
     "nextUp": "{name}, next up",
-    "workshop": "the workshop",
-    "lighthouse": "the lighthouse",
-    "lighthouseAria": "The lighthouse",
-    "watchAgain": "Watch the lighthouse again"
+    "workshop": "the classroom",
+    "lighthouse": "the Lake Star",
+    "lighthouseAria": "The Lake Star",
+    "watchAgain": "Watch the Lake Star again",
+    "houseDone": "{house} House: all mended",
+    "houseNotYet": "{house} House: not yet"
   },
   "puzzle": {
     "gap": "Empty gap {n}",
     "equals": "equals",
     "switch": "Switch {name}",
-    "lampWant": "The lamp should be {state}",
+    "lampWant": "The lantern should be {state}",
     "lit": "lit",
     "dark": "dark",
-    "noFit": "doesn’t fit",
-    "got": "got [[{v}]]",
-    "lamp": "lamp",
     "piece": "{name} piece",
-    "theLight": "the light!",
-    "lightAria": "Light the lighthouse"
+    "theLight": "the star!",
+    "lightAria": "Light the Lake Star"
   },
   "spoken": {
     "+": "plus",
@@ -68,21 +71,15 @@
     "÷": "divided by"
   },
   "bridge": {
-    "first": "First number: {v}",
-    "second": "Second number: {v}",
-    "times": "times",
     "switchState": "Switch: {state}",
     "number": "Number: {v}",
-    "key": "[[ON = 1 · OFF = 0]]",
-    "note": "Logic is math with only two numbers.",
-    "sign": "— K.",
-    "toLighthouse": "to the lighthouse"
+    "sign": "— W."
   },
   "ending": {
     "credits": [
       [
         "big",
-        "Missing Piece"
+        "The Missing Spell"
       ],
       [
         "",
@@ -98,7 +95,7 @@
       ],
       [
         "",
-        "Bit, the fix-it robot"
+        "Pip, the lantern sprite"
       ],
       [
         "",
@@ -106,7 +103,7 @@
       ],
       [
         "",
-        "Old Glim, the lighthouse"
+        "the Lake Star, on its tower"
       ],
       [
         "gap",
@@ -114,11 +111,11 @@
       ],
       [
         "h",
-        "Mail"
+        "Post"
       ],
       [
         "",
-        "Penny, Glimmer Point Post"
+        "Kite, the paper crane"
       ],
       [
         "gap",
@@ -126,11 +123,11 @@
       ],
       [
         "h",
-        "Machines and notes"
+        "Spells and notes"
       ],
       [
         "",
-        "the Keeper (away at sea)"
+        "Headmistress Wren (away on a journey)"
       ],
       [
         "gap",
@@ -138,11 +135,11 @@
       ],
       [
         "h",
-        "Fixed tonight"
+        "Mended tonight"
       ],
       [
         "",
-        "8 machines · 1 eye · 8 circuits"
+        "15 spells · 8 discoveries · 11 charms"
       ],
       [
         "gap",
@@ -150,7 +147,7 @@
       ],
       [
         "",
-        "Math is how machines count."
+        "Math is how spells count."
       ],
       [
         "",
@@ -164,7 +161,11 @@
         "big",
         "Thank you for playing"
       ]
-    ]
+    ],
+    "fixer": "Head apprentice",
+    "thanks": "Thank you, {name}!",
+    "bit": "You mended every spell, {name}. The Lake Star shines because of you!",
+    "bitAnon": "You mended every spell. The Lake Star shines because of you!"
   },
   "drawer": {
     "group": "Settings",
@@ -173,151 +174,283 @@
     "music": "music",
     "calm": "calm motion",
     "erase": "hold to erase",
-    "eraseAria": "Erase progress: press and hold"
+    "eraseAria": "Erase progress: press and hold",
+    "name": "name",
+    "eraseShort": "erase",
+    "hold": "hold"
   },
   "mail": {
     "post": "POST",
     "empty": "Mailbox (empty)",
     "arrived": "Mailbox: a letter arrived, version {v}",
-    "heading": "New parts arrived!",
+    "heading": "A letter by paper crane!",
     "version": "version [[{v}]]",
-    "defaultBody": "Some shiny new parts for the workshop.",
-    "sampleBody": "5 new machines for the workshop, and Wick found a new lamp to circle.",
-    "sign": "— Penny, Glimmer Point Post",
-    "seal": "Break the seal to install the new parts",
-    "unpacking": "Unpacking the new parts…",
-    "done": "All fitted. Restarting the workshop…",
-    "failed": "The parcel got soggy on the way. Try again later."
+    "defaultBody": "New spells for the classroom.",
+    "sampleBody": "5 new spells for the classroom, and Wick found a new star to circle.",
+    "sign": "— Kite, Hollowmere Post",
+    "seal": "Break the seal to add the new spells",
+    "unpacking": "Unfolding the new spells…",
+    "done": "All set. Reopening the classroom…",
+    "failed": "The letter got wet crossing the lake. Try again later."
   },
   "levels": {
-    "M1": {
-      "name": "The Kettle"
+    "P0": {
+      "name": "Joining Charm"
     },
-    "M2": {
-      "name": "Cuckoo Clock"
+    "P1": {
+      "name": "The Cauldron"
     },
-    "M3": {
-      "name": "Gear Press"
+    "P2": {
+      "name": "Mystery Chest"
     },
-    "M4": {
-      "name": "Bread Slicer"
+    "P3": {
+      "name": "Twin Flasks",
+      "reveal": "[[5 + 4 = 3 + 6]]  both sides make [[9]]!"
     },
-    "M5": {
-      "name": "Twin Bellows",
-      "reveal": "[[2 + 2 = 4]] … and [[2 × 2 = 4]] too!"
+    "S0": {
+      "name": "Vanishing Charm"
     },
-    "M6": {
-      "name": "Mystery Crate",
-      "reveal": "[[x + 4 = 9  →  x = {0}]]"
+    "S1": {
+      "name": "The Hourglass"
     },
-    "M7": {
-      "name": "Conveyor Belt",
-      "reveal": "[[2 {0} 3 {1} 1 = 7]]  ([[×]] goes first!)"
+    "S2": {
+      "name": "Bubbling Pot",
+      "reveal": "[[9 − 4 = 5]]  and back again: [[5 + 4 = 9]]"
     },
-    "M8": {
-      "name": "Window Frame",
+    "S3": {
+      "name": "Old Chest",
+      "reveal": "[[10 − 3 = 2 + 5]]  both sides make [[7]]!"
+    },
+    "T0": {
+      "name": "Copy Charm"
+    },
+    "T1": {
+      "name": "Mortar and Pestle",
+      "reveal": "[[3 × 2 = 6]]  three groups of two"
+    },
+    "T2": {
+      "name": "Big Mortar",
+      "reveal": "[[3 × 4 = 12]]  is [[4 + 4 + 4]]"
+    },
+    "T3": {
+      "name": "Star Window",
       "reveal": "[[{0} × {1} = 12]]  (so do {others})"
     },
-    "B": {
-      "name": "Bit’s Eye"
+    "D0": {
+      "name": "Sharing Charm"
     },
-    "L1": {
-      "name": "Porch Lamp"
+    "D1": {
+      "name": "The Spellbook",
+      "reveal": "[[6 ÷ 2 = 3]]  because [[2 × 3 = 6]]"
     },
-    "L2": {
-      "name": "Stair Light"
+    "D2": {
+      "name": "Recipe Book",
+      "reveal": "[[12 ÷ 3 = 4]]  because [[3 × 4 = 12]]"
     },
-    "L3": {
-      "name": "Hall Switch"
+    "D3": {
+      "name": "Seed Chest",
+      "reveal": "[[12 ÷ 3 = 2 × 2]]  both sides make [[4]]!"
     },
-    "L4": {
-      "name": "Day Sensor"
+    "X0": {
+      "name": "Who Goes First?"
     },
-    "L5": {
-      "name": "Signal Box"
+    "X1": {
+      "name": "Long Scroll",
+      "reveal": "[[2 × 3 + 1 = 7]]  ([[×]] goes first!)"
     },
-    "L6": {
-      "name": "Twin Keys",
+    "X2": {
+      "name": "Longer Scroll",
+      "reveal": "[[2 {0} 3 {1} 1 = 7]]  ([[×]] goes first!)"
+    },
+    "X3": {
+      "name": "Tower Window",
+      "reveal": "[[4 × 3 − 2 = 10]]  ([[×]] first, then [[−]])"
+    },
+    "A0": {
+      "name": "Pip’s Eye"
+    },
+    "A1": {
+      "name": "Twin Candles",
       "reveal": "[[A AND B]] is [[ON]] only when both are [[ON]]"
     },
-    "L7": {
+    "A2": {
+      "name": "Night Candles",
+      "reveal": "One [[OFF]] is enough to keep [[AND]] dark"
+    },
+    "A3": {
+      "name": "Three Seals",
+      "reveal": "[[AND]] needs every switch [[ON]]"
+    },
+    "O0": {
+      "name": "Any Light?"
+    },
+    "O1": {
+      "name": "Door Lantern",
+      "reveal": "[[A OR B]]: one [[ON]] is enough"
+    },
+    "O2": {
+      "name": "Hall Lantern",
+      "reveal": "[[ON OR OFF = ON]]"
+    },
+    "O3": {
       "name": "Quiet Hours",
       "reveal": "[[A OR B]] is [[OFF]] only when both are [[OFF]]"
     },
-    "L8": {
-      "name": "The Great Lamp",
+    "N0": {
+      "name": "Opposite Day"
+    },
+    "N1": {
+      "name": "Day Rune",
+      "reveal": "[[NOT OFF = ON]]"
+    },
+    "N2": {
+      "name": "Night Rune",
+      "reveal": "[[NOT ON = OFF]]"
+    },
+    "N3": {
+      "name": "Guard Lantern",
+      "reveal": "[[ON AND NOT OFF = ON]]"
+    },
+    "F1": {
+      "name": "Signal Rune"
+    },
+    "F2": {
+      "name": "The Lake Star",
       "reveal": "[[(A OR B) AND NOT C = ON]]"
     }
   },
   "adventure": {
-    "lesson": "Today’s idea",
-    "go": "Let’s go!",
-    "controls": "Pick a part and Bit fetches it. Or walk with ← → and press Space.",
-    "intro": "The {machine} is broken! Which part should I bring?",
-    "carry": "Got it! Which gap does it go in?",
-    "wrongMath": "Hmm, that made {got}, but we need {want}. Good try! Let’s pick another part.",
-    "wrongLogic": "The lamp stayed {got}. We need it {want}. Let’s try something else!",
-    "noFit": "Oops, those parts don’t fit together. Let’s try again!",
-    "hint": "Psst! Look at the glowing part. Remember today’s idea?",
-    "win": "We fixed it! You did that!",
-    "switches": "Tap a switch and I’ll flip it. Can we light the lamp?"
+    "intro": "Hi {name}!",
+    "introAnon": "Let’s mend it!",
+    "lookGlow": "Look for the glow!",
+    "win": "Thank you, {name}!",
+    "winAnon": "We mended it!",
+    "hintBox": "Hint box",
+    "close": "Close",
+    "goalMath": "Goal: make the spell show {want}.",
+    "goalLogic": "Goal: make the lantern {want}.",
+    "how": "Drag a piece into a glowing gap. Or tap a piece, then tap the gap.",
+    "howSwitch": "Tap a switch to flip it. Find the mix that makes the lantern right.",
+    "lastMath": "Last try made {got}.",
+    "lastLogic": "Last try: the lantern was {got}.",
+    "lastNoFit": "Last try: those pieces don’t fit together.",
+    "showMe": "Show me a piece",
+    "replay": "Look in Pip’s glass again",
+    "goalAnswer": "Goal: find the number that comes out.",
+    "goalMatch": "Goal: make both sides of [[=]] the same.",
+    "showSwitch": "Show me a switch",
+    "lastAnswer": "Last try: {want} wasn’t it."
   },
-  "lessons": {
+  "story": {
+    "hello": "Hi! I’m Pip.",
+    "plea": "Headmistress Wren is away, and the spells of Hollowmere have come undone. Will you help me mend them?",
+    "ask": "What’s your name?",
+    "placeholder": "Your name",
+    "ok": "Let’s mend them!",
+    "skip": "Skip"
+  },
+  "gateWord": {
+    "AND": "both",
+    "OR": "either",
+    "NOT": "opposite"
+  },
+  "tier": {
+    "easy": "Easy",
+    "medium": "Medium",
+    "hard": "Hard"
+  },
+  "discover": {
+    "changeNumber": "Change this number: {v}",
+    "addGroup": "Add a group of dots",
     "plus": {
-      "title": "Adding",
-      "body": "Plus [[+]] puts groups together. 3 dots and 2 dots make 5 dots."
+      "title": "What does [[+]] do?",
+      "prompt": "Tap a number to change it. Watch the dots!",
+      "key": "[[+]] puts groups together",
+      "note": "Adding puts two groups together. Count them all!"
     },
     "minus": {
       "title": "Taking away",
-      "body": "Minus [[−]] takes some away. Start with 5, take away 2, and 3 are left."
+      "prompt": "Tap the blue number to take dots away.",
+      "key": "[[−]] undoes [[+]]",
+      "note": "Taking away undoes adding. Put the dots back and you are where you started."
     },
     "times": {
-      "title": "Groups of",
-      "body": "Times [[×]] means “groups of”. 2 groups of 3 make 6."
+      "title": "Groups of dots",
+      "prompt": "Tap the dots to add a group. Tap a number to change each group.",
+      "key": "[[×]] means groups of",
+      "note": "Times is adding the same group again and again."
     },
     "divide": {
       "title": "Sharing",
-      "body": "Divide [[÷]] shares fairly. 6 shared into 2 groups gives 3 each."
+      "prompt": "Tap the blue number to share 12 dots into groups.",
+      "key": "[[÷]] undoes [[×]]",
+      "note": "Sharing is times backwards: [[12 ÷ 3 = 4]] because [[3 × 4 = 12]]."
     },
-    "twoWays": {
-      "title": "Two ways",
-      "body": "Sometimes two different parts both work. 2 + 2 and 2 × 2 both make 4!"
-    },
-    "numberGap": {
-      "title": "A number is missing",
-      "body": "Now the gap needs a number. What plus 2 makes 5? Count up from 2 to 5."
-    },
-    "twoGaps": {
-      "title": "Two gaps",
-      "body": "Two parts this time. Machines do × before +, so 2 × 3 + 1 is 6 + 1."
-    },
-    "manyAnswers": {
-      "title": "Many answers",
-      "body": "More than one pair can be right. 2 × 6 and 3 × 4 both make 12."
+    "order": {
+      "title": "Who goes first?",
+      "prompt": "Tap [[×]] or [[+]] to do it first.",
+      "key": "[[×]] and [[÷]] first, then [[+]] and [[−]]",
+      "note": "Spells always do [[×]] and [[÷]] first. That way everyone gets the same answer.",
+      "rowTimes": "[[×]] first: [[6 + 1 = 7]]",
+      "rowPlus": "[[+]] first: [[2 × 4 = 8]]",
+      "timesFirst": "Do times first",
+      "plusFirst": "Do plus first"
     },
     "and": {
-      "title": "The AND gate",
-      "body": "[[AND]] lights the lamp only when both inputs are [[ON]]."
+      "title": "Pip’s Eye",
+      "prompt": "Tap a 1 to turn it into 0.",
+      "key": "[[ON = 1 · OFF = 0]]",
+      "note": "Logic is math with only two numbers. [[AND]] is [[×]]: both must be [[ON]]."
     },
     "or": {
-      "title": "The OR gate",
-      "body": "[[OR]] lights the lamp when at least one input is [[ON]]."
+      "title": "Any light?",
+      "prompt": "Tap a 1 to turn it into 0.",
+      "key": "[[OR]] asks: is anything [[ON]]?",
+      "note": "[[OR]] is like [[+]]: if anything is [[ON]], the lantern is [[ON]]. Two lights are still just [[ON]]."
     },
     "not": {
-      "title": "The NOT gate",
-      "body": "[[NOT]] flips a value: [[ON]] becomes [[OFF]], [[OFF]] becomes [[ON]]."
-    },
-    "combine": {
-      "title": "Teamwork",
-      "body": "Gates can work together. Solve the inside part first, then the rest."
-    },
-    "switches": {
-      "title": "Your turn to flip",
-      "body": "Now you set the inputs. [[AND]] needs both switches [[ON]]."
-    },
-    "orOff": {
-      "title": "Keeping it dark",
-      "body": "To keep an [[OR]] lamp dark, every input must be [[OFF]]."
+      "title": "Opposite Day",
+      "prompt": "Tap the second number.",
+      "key": "[[NOT]] flips it",
+      "note": "[[NOT]] is one minus: it turns [[ON]] into [[OFF]] and [[OFF]] into [[ON]]."
     }
+  },
+  "hints": {
+    "picture": "Picture it:",
+    "made": "made",
+    "need": "need",
+    "tip": {
+      "plus": "[[+]] puts groups together. Count all the dots.",
+      "minus": "[[−]] takes dots away. Count what is left.",
+      "times": "[[×]] means groups of. Count every dot in the groups.",
+      "divide": "[[÷]] shares dots into equal groups. How many in each?",
+      "order": "Do [[×]] and [[÷]] first, then [[+]] and [[−]].",
+      "and": "[[AND]] means both: every input must be [[ON]].",
+      "or": "[[OR]] means either: one [[ON]] is enough.",
+      "not": "[[NOT]] means opposite: [[ON]] becomes [[OFF]].",
+      "lamp": "Work out each gate on its own, then put them together."
+    }
+  },
+  "feedback": {
+    "noFit": "These pieces don’t fit together",
+    "lamp": "The lantern is {got}",
+    "makes": "makes {got} · needs {want}",
+    "notThis": "not {want}. Count the dots!"
+  },
+  "bit": {
+    "noFit": "Hmm, those pieces don’t fit!",
+    "needLit": "Still dark. We need it lit!",
+    "needDark": "It’s lit! We need it dark.",
+    "countAgain": "Let’s count the dots again!",
+    "notEven": "That doesn’t share evenly.",
+    "negative": "We can’t take away more than we have!",
+    "tooSmall": "Too small. We need more!",
+    "tooBig": "Too big. We need less!"
+  },
+  "house": {
+    "plus": "Fox",
+    "minus": "Heron",
+    "times": "Bear",
+    "divide": "Moth"
   }
 }

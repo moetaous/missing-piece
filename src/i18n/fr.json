@@ -12,11 +12,11 @@
     "OFF": "OFF"
   },
   "game": {
-    "title": "La pièce manquante",
-    "bootError": "Bit n’a pas trouvé la liste des niveaux."
+    "title": "Le Sort manquant",
+    "bootError": "Pip n’a pas trouvé le grimoire."
   },
   "cast": {
-    "glim": "le vieux Glim"
+    "glim": "l’Étoile du Lac"
   },
   "common": {
     "map": "carte",
@@ -30,36 +30,39 @@
     "listSep": ", "
   },
   "title": {
-    "line1": "La pièce",
-    "line2": "manquante",
-    "wake": "Réveille Bit pour commencer",
-    "language": "Langue"
+    "line1": "Le Sort",
+    "line2": "manquant",
+    "wake": "Réveille Pip pour commencer",
+    "language": "Langue",
+    "start": "Jouer",
+    "changeName": "Changer de nom",
+    "addName": "Ajoute ton nom",
+    "hello": "Salut, {name} !"
   },
   "map": {
     "stamp": "réparé",
-    "heading": "Les réparations de Bit",
-    "count": "Réparé : {n} sur {total}",
-    "fixed": "{name} : réparation faite",
+    "heading": "Le grimoire de Pip",
+    "count": "Réparés : {n} sur {total}",
+    "fixed": "{name} : sort réparé",
     "notYet": "{name}, pas encore",
     "nextUp": "{name}, à réparer",
-    "workshop": "l’atelier",
-    "lighthouse": "le phare",
-    "lighthouseAria": "Le phare",
-    "watchAgain": "Revoir le phare"
+    "workshop": "la classe",
+    "lighthouse": "l’Étoile du Lac",
+    "lighthouseAria": "L’Étoile du Lac",
+    "watchAgain": "Revoir l’Étoile du Lac",
+    "houseDone": "Maison {house} : tout est réparé",
+    "houseNotYet": "Maison {house} : pas encore"
   },
   "puzzle": {
     "gap": "Trou vide {n}",
     "equals": "égale",
     "switch": "Interrupteur {name}",
-    "lampWant": "La lampe doit être {state}",
+    "lampWant": "La lanterne doit être {state}",
     "lit": "allumée",
     "dark": "éteinte",
-    "noFit": "ça ne va pas",
-    "got": "donne [[{v}]]",
-    "lamp": "lampe",
     "piece": "pièce {name}",
-    "theLight": "la lumière !",
-    "lightAria": "Allumer le phare"
+    "theLight": "l’étoile !",
+    "lightAria": "Allumer l’Étoile du Lac"
   },
   "spoken": {
     "+": "plus",
@@ -68,21 +71,15 @@
     "÷": "divisé par"
   },
   "bridge": {
-    "first": "Premier nombre : {v}",
-    "second": "Deuxième nombre : {v}",
-    "times": "fois",
     "switchState": "Interrupteur : {state}",
     "number": "Nombre : {v}",
-    "key": "[[ON = 1 · OFF = 0]]",
-    "note": "La logique, ce sont des maths avec seulement deux nombres.",
-    "sign": "— G.",
-    "toLighthouse": "vers le phare"
+    "sign": "— W."
   },
   "ending": {
     "credits": [
       [
         "big",
-        "La pièce manquante"
+        "Le Sort manquant"
       ],
       [
         "",
@@ -98,7 +95,7 @@
       ],
       [
         "",
-        "Bit, le robot réparateur"
+        "Pip, le lutin-lanterne"
       ],
       [
         "",
@@ -106,7 +103,7 @@
       ],
       [
         "",
-        "le vieux Glim, le phare"
+        "l’Étoile du Lac, sur sa tour"
       ],
       [
         "gap",
@@ -118,7 +115,7 @@
       ],
       [
         "",
-        "Penny, Poste de la Pointe-aux-Lueurs"
+        "Kite, la grue de papier"
       ],
       [
         "gap",
@@ -126,11 +123,11 @@
       ],
       [
         "h",
-        "Machines et notes"
+        "Sorts et notes"
       ],
       [
         "",
-        "le Gardien (parti en mer)"
+        "la directrice Wren (en voyage)"
       ],
       [
         "gap",
@@ -138,11 +135,11 @@
       ],
       [
         "h",
-        "Réparé ce soir"
+        "Réparés ce soir"
       ],
       [
         "",
-        "8 machines · 1 œil · 8 circuits"
+        "15 sorts · 8 découvertes · 11 charmes"
       ],
       [
         "gap",
@@ -150,11 +147,11 @@
       ],
       [
         "",
-        "Les machines comptent avec les maths."
+        "Les sorts comptent avec les maths."
       ],
       [
         "",
-        "Elles décident avec la logique."
+        "Ils décident avec la logique."
       ],
       [
         "gap",
@@ -164,7 +161,11 @@
         "big",
         "Merci d’avoir joué !"
       ]
-    ]
+    ],
+    "fixer": "Premier apprenti",
+    "thanks": "Merci, {name} !",
+    "bit": "Tu as réparé tous les sorts, {name}. L’Étoile du Lac brille grâce à toi !",
+    "bitAnon": "Tu as réparé tous les sorts. L’Étoile du Lac brille grâce à toi !"
   },
   "drawer": {
     "group": "Réglages",
@@ -173,151 +174,283 @@
     "music": "musique",
     "calm": "mouvement doux",
     "erase": "maintenir pour effacer",
-    "eraseAria": "Effacer la progression : maintenir appuyé"
+    "eraseAria": "Effacer la progression : maintenir appuyé",
+    "name": "nom",
+    "eraseShort": "effacer",
+    "hold": "maintenir"
   },
   "mail": {
     "post": "POSTE",
     "empty": "Boîte aux lettres (vide)",
     "arrived": "Boîte aux lettres : une lettre est arrivée, version {v}",
-    "heading": "Un colis est arrivé !",
+    "heading": "Une lettre par grue de papier !",
     "version": "version [[{v}]]",
-    "defaultBody": "De nouvelles pièces toutes brillantes pour l’atelier.",
-    "sampleBody": "5 nouvelles machines pour l’atelier, et Mèche a trouvé une nouvelle lampe où voleter.",
-    "sign": "— Penny, Poste de la Pointe-aux-Lueurs",
-    "seal": "Brise le sceau pour installer les nouvelles pièces",
-    "unpacking": "On déballe les nouvelles pièces…",
-    "done": "Tout est en place. L’atelier redémarre…",
-    "failed": "Le colis a pris l’eau en route. Réessaie plus tard."
+    "defaultBody": "De nouveaux sorts pour la classe.",
+    "sampleBody": "5 nouveaux sorts pour la classe, et Mèche a trouvé une nouvelle étoile à tourner autour.",
+    "sign": "— Kite, Poste de Hollowmere",
+    "seal": "Brise le sceau pour ajouter les nouveaux sorts",
+    "unpacking": "On déplie les nouveaux sorts…",
+    "done": "C’est prêt. La classe rouvre…",
+    "failed": "La lettre a pris l’eau en traversant le lac. Réessaie plus tard."
   },
   "levels": {
-    "M1": {
-      "name": "La bouilloire"
+    "P0": {
+      "name": "Le sort d’union"
     },
-    "M2": {
-      "name": "Le coucou"
+    "P1": {
+      "name": "Le chaudron"
     },
-    "M3": {
-      "name": "La presse"
+    "P2": {
+      "name": "Le coffre mystère"
     },
-    "M4": {
-      "name": "La trancheuse"
+    "P3": {
+      "name": "Les fioles jumelles",
+      "reveal": "[[5 + 4 = 3 + 6]]  les deux côtés font [[9]] !"
     },
-    "M5": {
-      "name": "Les soufflets",
-      "reveal": "[[2 + 2 = 4]]… et [[2 × 2 = 4]] aussi !"
+    "S0": {
+      "name": "Le sort d’effacement"
     },
-    "M6": {
-      "name": "La caisse mystère",
-      "reveal": "[[x + 4 = 9  →  x = {0}]]"
+    "S1": {
+      "name": "Le sablier"
     },
-    "M7": {
-      "name": "Le tapis roulant",
-      "reveal": "[[2 {0} 3 {1} 1 = 7]]  ([[×]] d’abord !)"
+    "S2": {
+      "name": "La marmite qui bout",
+      "reveal": "[[9 − 4 = 5]]  et dans l’autre sens : [[5 + 4 = 9]]"
     },
-    "M8": {
-      "name": "La fenêtre",
+    "S3": {
+      "name": "Le vieux coffre",
+      "reveal": "[[10 − 3 = 2 + 5]]  les deux côtés font [[7]] !"
+    },
+    "T0": {
+      "name": "Le sort de copie"
+    },
+    "T1": {
+      "name": "Le mortier",
+      "reveal": "[[3 × 2 = 6]]  trois groupes de deux"
+    },
+    "T2": {
+      "name": "Le grand mortier",
+      "reveal": "[[3 × 4 = 12]]  c’est [[4 + 4 + 4]]"
+    },
+    "T3": {
+      "name": "La fenêtre étoilée",
       "reveal": "[[{0} × {1} = 12]]  (tout comme {others})"
     },
-    "B": {
-      "name": "L’œil de Bit"
+    "D0": {
+      "name": "Le sort de partage"
     },
-    "L1": {
-      "name": "La lampe du perron"
+    "D1": {
+      "name": "Le grimoire",
+      "reveal": "[[6 ÷ 2 = 3]]  car [[2 × 3 = 6]]"
     },
-    "L2": {
-      "name": "La lampe d’escalier"
+    "D2": {
+      "name": "Le livre de recettes",
+      "reveal": "[[12 ÷ 3 = 4]]  car [[3 × 4 = 12]]"
     },
-    "L3": {
-      "name": "L’interrupteur"
+    "D3": {
+      "name": "Le coffre à graines",
+      "reveal": "[[12 ÷ 3 = 2 × 2]]  les deux côtés font [[4]] !"
     },
-    "L4": {
-      "name": "Le capteur de jour"
+    "X0": {
+      "name": "Qui passe en premier ?"
     },
-    "L5": {
-      "name": "Le poste d’aiguillage"
+    "X1": {
+      "name": "Le long parchemin",
+      "reveal": "[[2 × 3 + 1 = 7]]  ([[×]] d’abord !)"
     },
-    "L6": {
-      "name": "Les deux clés",
+    "X2": {
+      "name": "Le très long parchemin",
+      "reveal": "[[2 {0} 3 {1} 1 = 7]]  ([[×]] d’abord !)"
+    },
+    "X3": {
+      "name": "La fenêtre de la tour",
+      "reveal": "[[4 × 3 − 2 = 10]]  ([[×]] d’abord, puis [[−]])"
+    },
+    "A0": {
+      "name": "L’œil de Pip"
+    },
+    "A1": {
+      "name": "Les bougies jumelles",
       "reveal": "[[A AND B]] ne vaut [[ON]] que si les deux valent [[ON]]"
     },
-    "L7": {
+    "A2": {
+      "name": "Les bougies de nuit",
+      "reveal": "Un seul [[OFF]] suffit à éteindre [[AND]]"
+    },
+    "A3": {
+      "name": "Les trois sceaux",
+      "reveal": "[[AND]] veut tous les interrupteurs sur [[ON]]"
+    },
+    "O0": {
+      "name": "Une lumière ?"
+    },
+    "O1": {
+      "name": "La lanterne de la porte",
+      "reveal": "[[A OR B]] : un seul [[ON]] suffit"
+    },
+    "O2": {
+      "name": "La lanterne du couloir",
+      "reveal": "[[ON OR OFF = ON]]"
+    },
+    "O3": {
       "name": "Les heures calmes",
       "reveal": "[[A OR B]] ne vaut [[OFF]] que si les deux valent [[OFF]]"
     },
-    "L8": {
-      "name": "La grande lampe",
+    "N0": {
+      "name": "Le jour à l’envers"
+    },
+    "N1": {
+      "name": "La rune du jour",
+      "reveal": "[[NOT OFF = ON]]"
+    },
+    "N2": {
+      "name": "La rune de nuit",
+      "reveal": "[[NOT ON = OFF]]"
+    },
+    "N3": {
+      "name": "La lanterne de garde",
+      "reveal": "[[ON AND NOT OFF = ON]]"
+    },
+    "F1": {
+      "name": "La rune-signal"
+    },
+    "F2": {
+      "name": "L’Étoile du Lac",
       "reveal": "[[(A OR B) AND NOT C = ON]]"
     }
   },
   "adventure": {
-    "lesson": "L’idée du jour",
-    "go": "C’est parti !",
-    "controls": "Choisis une pièce et Bit va la chercher. Ou marche avec ← → et appuie sur Espace.",
-    "intro": "La machine « {machine} » est en panne ! Quelle pièce dois-je apporter ?",
-    "carry": "Je l’ai ! Dans quel trou va-t-elle ?",
-    "wrongMath": "Hmm, ça fait {got}, mais il faut {want}. Bien essayé ! Prenons une autre pièce.",
-    "wrongLogic": "La lampe est restée {got}. Il faut qu’elle soit {want}. Essayons autre chose !",
-    "noFit": "Oups, ces pièces ne vont pas ensemble. On réessaie !",
-    "hint": "Psst ! Regarde la pièce qui brille. Tu te souviens de l’idée du jour ?",
-    "win": "On l’a réparée ! C’est grâce à toi !",
-    "switches": "Touche un interrupteur et je le bascule. On allume la lampe ?"
+    "intro": "Salut {name} !",
+    "introAnon": "Réparons-le !",
+    "lookGlow": "Cherche ce qui brille !",
+    "win": "Merci, {name} !",
+    "winAnon": "On l’a réparé !",
+    "hintBox": "Boîte à indices",
+    "close": "Fermer",
+    "goalMath": "But : fais afficher {want} au sort.",
+    "goalLogic": "But : rends la lanterne {want}.",
+    "how": "Fais glisser une pièce dans un trou lumineux. Ou touche une pièce, puis le trou.",
+    "howSwitch": "Touche un interrupteur pour le basculer. Trouve le mélange qui règle la lanterne.",
+    "lastMath": "Dernier essai : {got}.",
+    "lastLogic": "Dernier essai : la lanterne était {got}.",
+    "lastNoFit": "Dernier essai : ces pièces ne vont pas ensemble.",
+    "showMe": "Montre-moi une pièce",
+    "replay": "Regarder encore dans le verre de Pip",
+    "goalAnswer": "But : trouve le nombre qui sort.",
+    "goalMatch": "But : rends les deux côtés du [[=]] pareils.",
+    "showSwitch": "Montre-moi un interrupteur",
+    "lastAnswer": "Dernier essai : ce n’était pas {want}."
   },
-  "lessons": {
+  "story": {
+    "hello": "Salut ! Moi, c’est Pip.",
+    "plea": "La directrice Wren est en voyage, et les sorts de Hollowmere se sont défaits. Tu m’aides à les réparer ?",
+    "ask": "Comment tu t’appelles ?",
+    "placeholder": "Ton prénom",
+    "ok": "Au travail !",
+    "skip": "Passer"
+  },
+  "gateWord": {
+    "AND": "les deux",
+    "OR": "l’un ou l’autre",
+    "NOT": "le contraire"
+  },
+  "tier": {
+    "easy": "Facile",
+    "medium": "Moyen",
+    "hard": "Difficile"
+  },
+  "discover": {
+    "changeNumber": "Changer ce nombre : {v}",
+    "addGroup": "Ajouter un groupe de points",
     "plus": {
-      "title": "Additionner",
-      "body": "Plus [[+]] réunit des groupes. 3 points et 2 points font 5 points."
+      "title": "Que fait [[+]] ?",
+      "prompt": "Touche un nombre pour le changer. Regarde les points !",
+      "key": "[[+]] réunit les groupes",
+      "note": "Additionner, c’est réunir deux groupes. Compte-les tous !"
     },
     "minus": {
       "title": "Enlever",
-      "body": "Moins [[−]] en enlève. On part de 5, on enlève 2, il en reste 3."
+      "prompt": "Touche le nombre bleu pour enlever des points.",
+      "key": "[[−]] défait [[+]]",
+      "note": "Enlever défait l’addition. Remets les points et tu reviens au début."
     },
     "times": {
-      "title": "Des groupes de",
-      "body": "Fois [[×]] veut dire « groupes de ». 2 groupes de 3 font 6."
+      "title": "Des groupes de points",
+      "prompt": "Touche les points pour ajouter un groupe. Touche un nombre pour changer chaque groupe.",
+      "key": "[[×]] veut dire « groupes de »",
+      "note": "Multiplier, c’est ajouter le même groupe encore et encore."
     },
     "divide": {
       "title": "Partager",
-      "body": "Diviser [[÷]] partage équitablement. 6 partagé en 2 groupes donne 3 chacun."
+      "prompt": "Touche le nombre bleu pour partager 12 points en groupes.",
+      "key": "[[÷]] défait [[×]]",
+      "note": "Partager, c’est la multiplication à l’envers : [[12 ÷ 3 = 4]] car [[3 × 4 = 12]]."
     },
-    "twoWays": {
-      "title": "Deux façons",
-      "body": "Parfois deux pièces marchent. 2 + 2 et 2 × 2 font 4 tous les deux !"
-    },
-    "numberGap": {
-      "title": "Il manque un nombre",
-      "body": "Maintenant il faut un nombre. Quel nombre plus 2 fait 5 ? Compte de 2 à 5."
-    },
-    "twoGaps": {
-      "title": "Deux trous",
-      "body": "Deux pièces cette fois. Les machines font × avant +, donc 2 × 3 + 1, c’est 6 + 1."
-    },
-    "manyAnswers": {
-      "title": "Plusieurs réponses",
-      "body": "Plus d’une paire peut marcher. 2 × 6 et 3 × 4 font 12 tous les deux."
+    "order": {
+      "title": "Qui passe en premier ?",
+      "prompt": "Touche [[×]] ou [[+]] pour le faire en premier.",
+      "key": "[[×]] et [[÷]] d’abord, puis [[+]] et [[−]]",
+      "note": "Les sorts font toujours [[×]] et [[÷]] d’abord. Comme ça, tout le monde trouve la même réponse.",
+      "rowTimes": "[[×]] d’abord : [[6 + 1 = 7]]",
+      "rowPlus": "[[+]] d’abord : [[2 × 4 = 8]]",
+      "timesFirst": "Faire fois d’abord",
+      "plusFirst": "Faire plus d’abord"
     },
     "and": {
-      "title": "La porte ET",
-      "body": "[[AND]] allume la lampe seulement si les deux entrées sont [[ON]]."
+      "title": "L’œil de Pip",
+      "prompt": "Touche un 1 pour le changer en 0.",
+      "key": "[[ON = 1 · OFF = 0]]",
+      "note": "La logique, ce sont des maths avec seulement deux nombres. [[AND]], c’est [[×]] : les deux doivent être [[ON]]."
     },
     "or": {
-      "title": "La porte OU",
-      "body": "[[OR]] allume la lampe si au moins une entrée est [[ON]]."
+      "title": "Une lumière ?",
+      "prompt": "Touche un 1 pour le changer en 0.",
+      "key": "[[OR]] demande : quelque chose est-il [[ON]] ?",
+      "note": "[[OR]] ressemble à [[+]] : si quelque chose est [[ON]], la lampe est [[ON]]. Deux lumières, c’est toujours juste [[ON]]."
     },
     "not": {
-      "title": "La porte NON",
-      "body": "[[NOT]] inverse : [[ON]] devient [[OFF]], [[OFF]] devient [[ON]]."
-    },
-    "combine": {
-      "title": "Travail d’équipe",
-      "body": "Les portes travaillent ensemble. Résous d’abord l’intérieur, puis le reste."
-    },
-    "switches": {
-      "title": "À toi de basculer",
-      "body": "Maintenant c’est toi qui règles les entrées. [[AND]] veut les deux [[ON]]."
-    },
-    "orOff": {
-      "title": "Garder le noir",
-      "body": "Pour qu’une lampe [[OR]] reste éteinte, toutes les entrées doivent être [[OFF]]."
+      "title": "Le jour à l’envers",
+      "prompt": "Touche le deuxième nombre.",
+      "key": "[[NOT]] retourne tout",
+      "note": "[[NOT]], c’est un moins : il change [[ON]] en [[OFF]] et [[OFF]] en [[ON]]."
     }
+  },
+  "hints": {
+    "picture": "Imagine-le :",
+    "made": "fait",
+    "need": "il faut",
+    "tip": {
+      "plus": "[[+]] réunit les groupes. Compte tous les points.",
+      "minus": "[[−]] enlève des points. Compte ce qui reste.",
+      "times": "[[×]] veut dire « groupes de ». Compte tous les points des groupes.",
+      "divide": "[[÷]] partage les points en groupes égaux. Combien dans chacun ?",
+      "order": "Fais [[×]] et [[÷]] d’abord, puis [[+]] et [[−]].",
+      "and": "[[AND]] veut dire « les deux » : chaque entrée doit être [[ON]].",
+      "or": "[[OR]] veut dire « l’un ou l’autre » : un seul [[ON]] suffit.",
+      "not": "[[NOT]] veut dire « le contraire » : [[ON]] devient [[OFF]].",
+      "lamp": "Règle chaque porte toute seule, puis assemble-les."
+    }
+  },
+  "feedback": {
+    "noFit": "Ces pièces ne vont pas ensemble",
+    "lamp": "La lanterne est {got}",
+    "makes": "fait {got} · il faut {want}",
+    "notThis": "pas {want}. Compte les points !"
+  },
+  "bit": {
+    "noFit": "Hum, ces pièces ne vont pas ensemble !",
+    "needLit": "Toujours éteinte. Il faut qu’elle s’allume !",
+    "needDark": "Elle est allumée ! Il faut qu’elle soit éteinte.",
+    "countAgain": "Recomptons les points !",
+    "notEven": "Ça ne se partage pas en parts égales.",
+    "negative": "On ne peut pas enlever plus que ce qu’on a !",
+    "tooSmall": "Trop petit. Il en faut plus !",
+    "tooBig": "Trop grand. Il en faut moins !"
+  },
+  "house": {
+    "plus": "du Renard",
+    "minus": "du Héron",
+    "times": "de l’Ours",
+    "divide": "du Papillon"
   }
 }

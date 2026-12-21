@@ -66,6 +66,16 @@ test('direction, names and notation per language', () => {
   }
 });
 
+test('every stage has its discover text, hint tip and gate words in every language', () => {
+  for (const code of LANGS) {
+    for (const l of levels.filter((x) => x.world === 'discover')) {
+      for (const k of ['title', 'prompt', 'key']) assert.ok(packs[code].discover[l.kind]?.[k], `${code} discover.${l.kind}.${k}`);
+    }
+    for (const stage of new Set(levels.map((x) => x.stage))) assert.ok(packs[code].hints.tip[stage], `${code} hints.tip.${stage}`);
+    for (const g of ['AND', 'OR', 'NOT']) assert.ok(packs[code].gateWord[g], `${code} gateWord.${g}`);
+  }
+});
+
 test('every level has a name in every language; text no longer lives in levels.json', () => {
   for (const l of levels) {
     assert.equal(l.name, undefined, `${l.id} name belongs in the language files`);
@@ -79,11 +89,11 @@ test('notation is isolated left-to-right and uses the language’s gate words', 
   assert.equal(format('[[A AND B]] vaut [[ON]]'), '\u2066A ET B\u2069 vaut \u2066ON\u2069');
   assert.equal(nt('NOT'), 'NON');
   setLanguage('ar');
-  const got = t('puzzle.got', { v: '−1' });
+  const got = t('feedback.makes', { got: '[[−1]]', want: '[[7]]' });
   assert.ok(got.includes('\u2066−1\u2069'), 'a negative result stays in one left-to-right piece');
-  assert.equal(t('map.count', { n: 3, total: 17 }), 'تم إصلاح 3 من 17');
+  assert.equal(t('map.count', { n: 3, total: 34 }), 'أُصلح 3 من 34');
   setLanguage('en');
-  assert.equal(t('levels.M7.reveal', { 0: '×', 1: '+' }), '\u20662 × 3 + 1 = 7\u2069  (\u2066×\u2069 goes first!)');
+  assert.equal(t('levels.X2.reveal', { 0: '×', 1: '+' }), '\u20662 × 3 + 1 = 7\u2069  (\u2066×\u2069 goes first!)');
 });
 
 test('the saved choice wins, then the system languages, then English', () => {

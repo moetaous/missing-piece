@@ -1,4 +1,4 @@
-# Ship Missing Piece: push a tag like v0.2.0 and this builds signed installers for
+# Ship The Missing Spell: push a tag like v0.2.0 and this builds signed installers for
 # macOS (universal) and Windows, attaches them to a draft GitHub Release, and writes
 # latest.json, which the in-game mailbox reads.
 #
@@ -77,7 +77,7 @@ jobs:
         with:
           # __VERSION__ is the version in package.json, so a manual run makes the same tag.
           tagName: v__VERSION__
-          releaseName: 'Missing Piece v__VERSION__'
+          releaseName: 'The Missing Spell v__VERSION__'
           # This text becomes the letter in the mailbox. Edit it on the draft before publishing.
           releaseBody: 'New parts arrived for the workshop.'
           releaseDraft: true

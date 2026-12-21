@@ -6,3 +6,6 @@ src-tauri/icons/
 # never commit the updater signing key
 *.key
 .DS_Store
+
+# Netlify CLI state
+.netlify/

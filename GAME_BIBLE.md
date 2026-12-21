@@ -44,7 +44,7 @@ Missing Piece is original. What we borrow is the craft standard:
   OFF is a hollow circle + "OFF").
 - **Squash & stretch everywhere.** Anticipation → action → follow-through on Bit, pieces, tags and drawers.
 - **Teach through level design.** Each world follows *introduce → develop → twist → conclude* (kishōtenketsu):
-  M1–M2 introduce, M3–M4 develop, M5–M6 twist, M7–M8 conclude.
+  every stage goes discover → easy → medium → hard (section 5).
 - **Juice budget, not juice soup.** Each event gets one clear signature (see section 6), so feedback stays legible.
 - **60 fps on an integrated GPU.** Line boil is a filter seed swap at 8 fps; no canvas, no engine.
 
@@ -80,7 +80,7 @@ bulb lights.
 
 ### The Keeper — the absent inventor
 The person who built Bit, the machines and the lighthouse. Never seen. Leaves handwritten notes signed
-**"— K."** (the bridge level's line *"Logic is math with only two numbers"* is one). A hook for future
+**"— K."** (each discover screen ends with one, e.g. *"Times is adding the same group again and again."*). A hook for future
 content: where did the Keeper go?
 
 ### Penny — the post gull
@@ -99,9 +99,9 @@ level lights it, and the credits roll under its sweeping beam.
 |-------|------|------|
 | **Glimmer Point** | A rocky spit of land by a night sea. The whole game happens here. | Always night. Lamp light is the main color. |
 | **The Tinkery** (Bit's workshop) | **World 1 — math.** Wooden walls, brass machines, a hanging lamp, a window to the dark lighthouse. | Warm, wooden, safe. |
-| **Bit's Eye** | **The bridge.** A close-up of Bit's own screen-face. | Quiet, intimate, a little magic. |
+| **Bit's Eye** | **The discover screens.** A close-up of Bit's own screen-face, where each stage's idea is found by playing. | Quiet, intimate, a little magic. |
 | **The Lantern Room** (inside Old Glim) | **World 2 — logic.** Brick walls, brass pipes, glowing wires, a garland of 8 dead bulbs. | Starts dark. Every solved circuit lights one more bulb. |
-| **The Corkboard** | The level map: "Bit's Fix-It List". 17 notes on a twine path from the workshop sketch to the lighthouse sketch. | Hand-made, pinned, personal. |
+| **The Corkboard** | The level map: "Bit's Fix-It List". 34 notes on a twine path from the workshop sketch to the lighthouse sketch, each marked with its stage and stars. | Hand-made, pinned, personal. |
 | **The Desk** | Title screen: Bit asleep under a desk lamp, mailbox in the corner, settings drawer in the desk. | Late-night calm. |
 
 **Story (3 sentences):** Bit lives in a workshop by the sea. The lighthouse has gone dark, and Bit's
@@ -148,47 +148,85 @@ Shades come only from opacity (ink over brass = dark wood, paper over brass = li
 
 ### Screens (1280 × 800 stage, scaled to fit)
 - **Title:** desk at night, Bit asleep under the lamp, mailbox bottom-left, settings drawer in the desk front.
-- **Map:** corkboard, twine path through 17 notes. Solved = brass tack. Next = glowing tack. Locked = face-down note.
+- **Map:** corkboard, twine path through 34 notes. Solved = brass tack. Next = glowing tack. Locked = face-down note.
 - **Puzzle:** machine center, drawer bottom, Bit left, chalkboard top-right, paper "map" tag top-left.
-- **Bridge:** Bit's screen-face fills the left; truth table fills in on a chalkboard on the right.
+- **Discover:** Bit's screen-face fills the left; what the child finds fills in on a chalkboard on the right.
 - **Ending:** the sea, Old Glim lit and sweeping, Bit on the rocks, credits rolling over the water.
 
 ---
 
 ## 5. Levels
 
-### World 1 — The Tinkery (math)
-| # | Machine | Equation | Drawer | Beat | Teaches | Chalk reveal |
-|---|---------|----------|--------|------|---------|--------------|
-| M1 | The Kettle | 3 [ ] 4 = 7 | + − | introduce | How to drag; + | 3 + 4 = 7 |
-| M2 | Cuckoo Clock | 9 [ ] 4 = 5 | + − | introduce | − | 9 − 4 = 5 |
-| M3 | Gear Press | 3 [ ] 4 = 12 | + − × | develop | × | 3 × 4 = 12 |
-| M4 | Bread Slicer | 12 [ ] 3 = 4 | + − × ÷ | develop | ÷ | 12 ÷ 3 = 4 |
-| M5 | Twin Bellows | 2 [ ] 2 = 4 | + − × ÷ | **twist** | Both + and × work. Bit is surprised. | 2 + 2 = 4 … and 2 × 2 = 4 too! |
-| M6 | Mystery Crate | [ ] + 4 = 9 | 3 5 7 | **twist** | The gap moves to a number (this is x) | x + 4 = 9 → x = 5 |
-| M7 | Conveyor Belt | 2 [ ] 3 [ ] 1 = 7 | + − × ÷ | conclude | Two gaps (× goes first) | 2 × 3 + 1 = 7 |
-| M8 | Window Frame | [ ] × [ ] = 12 | 2 3 4 6 | conclude | Several right answers | 3 × 4 = 12 (also 2×6, 4×3, 6×2) |
+### The learning loop (every stage)
+Each new idea is a **stage** of four steps, then the next stage builds a bridge from it:
 
-### Bridge — Bit's Eye
-Bit's screen shows `1 × 1 = 1`. Click a 1 to flip it to 0 and watch the answer roll. Each new combination is
-written on the chalkboard; once all four are there (1×1, 1×0, 0×1, 0×0), the 1s become lit bulbs, the 0s go
-dark, × morphs into **AND**, the table rewrites itself in ON/OFF, and the Keeper's note appears:
-*"Logic is math with only two numbers. — K."*
+| Step | What the child does | Why |
+|------|---------------------|-----|
+| **Discover** (Bit's screen) | Plays with a small machine on Bit's screen: taps numbers, watches dots, flips 1s and 0s. Every new thing tried is written on the chalkboard; when the board is full the idea gets its **name** and the Keeper leaves a note. | Do first, name it after (pillar 4). Trying before being told is *productive failure* (Kapur). |
+| **Easy** ★ | The idea with the answer as the gap (`2 + 1 = ?`). | Use the idea once, directly. |
+| **Medium** ★★ | The idea from another side: a missing number or a choice of operator. | Same idea, new angle. |
+| **Hard** ★★★ | Both sides of `=` are sums (`5 + ? = 3 + 6`), or several answers work. | Think, don't pattern-match; `=` means "same as", not "the answer is". |
 
-### World 2 — The Lantern Room (logic)
-| # | Circuit | Equation | Drawer / input | Teaches |
-|---|---------|----------|----------------|---------|
-| L1 | Porch Lamp | ON [ ] ON = lit | AND | How to drag gates |
-| L2 | Stair Light | ON [ ] OFF = dark | AND OR | AND needs both ON |
-| L3 | Hall Switch | ON [ ] OFF = lit | AND OR | OR needs just one |
-| L4 | Day Sensor | [ ] ON = dark | NOT AND OR | NOT flips a value |
-| L5 | Signal Box | [ ] OFF [ ] ON = lit | NOT AND OR | Combining gates |
-| L6 | Twin Keys | A AND B = lit | switches A, B | Now you set the inputs |
-| L7 | Quiet Hours | A OR B = dark | switches A, B | Both inputs must be OFF |
-| L8 | The Great Lamp | (A OR B) AND NOT C = lit | switches A, B, C | The lighthouse lights up → credits |
+Bridges between stages: **−** undoes **+** (the take-away rows rewrite themselves as additions), **×** is the
+same **+** again and again, **÷** undoes **×**, and **who goes first** shows that order matters. In logic,
+**AND** is **×** with only 0 and 1, **OR** is **+** ("is anything ON?"), **NOT** is **1 −**.
+
+### Feedback and hints (never the answer first)
+1. **A wrong try**: the machine keeps a note of what it made (`makes 8 · needs 7`) until the next try, and Bit
+   says what that means (*Too big. We need less!*). When the gap *is* the answer, the note only says *not 4*.
+2. **Second wrong try**: the hint box opens once by itself. It draws the puzzle **in the same dots as Bit's
+   screen**, gap included (`●●●●● − [?] = ●● + ●●●●●`), compares what was made with what is needed in two dot
+   rows, and gives the stage's one-line idea. It can send the child back to Bit's screen.
+3. **Third try on**: Bit looks at a part that works and it glows (the bottom-out hint).
+
+### Math — The Tinkery
+| # | Stage | Step | Machine | Puzzle | Drawer |
+|---|-------|------|---------|--------|--------|
+| P0 | + | discover | Dot Joiner | tap two numbers; dot groups join | — |
+| P1 | + | easy | The Kettle | 2 + 1 = [ ] | 2 3 4 |
+| P2 | + | medium | Mystery Crate | 3 + [ ] = 7 | 3 4 5 |
+| P3 | + | hard | Twin Bellows | 5 + [ ] = 3 + 6 | 2 3 4 |
+| S0 | − | discover | Take-Away Screen | 5 − b; rows turn into additions | — |
+| S1 | − | easy | Cuckoo Clock | 5 − 2 = [ ] | 2 3 4 |
+| S2 | − | medium | Steam Valve | 9 [ ] 4 = 5 | + − |
+| S3 | − | hard | Coal Crate | 10 − [ ] = 2 + 5 | 2 3 4 |
+| T0 | × | discover | Group Maker | 3 + 3 + 3 → 3 × 3 | — |
+| T1 | × | easy | Gear Press | 3 × 2 = [ ] | 5 6 8 |
+| T2 | × | medium | Big Press | 3 [ ] 4 = 12 | + − × |
+| T3 | × | hard | Window Frame | [ ] × [ ] = 12 | 2 3 4 6 (four answers) |
+| D0 | ÷ | discover | Sharing Screen | share 12 dots; rows turn into × | — |
+| D1 | ÷ | easy | Bread Slicer | 6 ÷ 2 = [ ] | 2 3 4 |
+| D2 | ÷ | medium | Cake Cutter | 12 [ ] 3 = 4 | + − × ÷ |
+| D3 | ÷ | hard | Seed Sorter | 12 ÷ [ ] = 2 × 2 | 2 3 4 |
+| X0 | order | discover | Who Goes First? | do × first (7) or + first (8) | — |
+| X1 | order | easy | Conveyor Belt | 2 × 3 + 1 = [ ] | 6 7 9 |
+| X2 | order | medium | Long Conveyor | 2 [ ] 3 [ ] 1 = 7 | + − × ÷ |
+| X3 | order | hard | Window Crank | [ ] × 3 − 2 = 10 | 2 3 4 |
+
+### Logic — The Lantern Room
+Switches come first in each stage (tap and watch the lamp), then gates to drag. Every gate plate says what it
+means in kid words under its name: **AND · both**, **OR · either**, **NOT · opposite**.
+
+| # | Stage | Step | Circuit | Puzzle | Input |
+|---|-------|------|---------|--------|-------|
+| A0 | AND | discover | Bit's Eye | 1 × 1 … → ON AND ON | — |
+| A1 | AND | easy | Twin Keys | A AND B = lit | switches |
+| A2 | AND | medium | Night Switch | A AND B = dark | switches (three answers) |
+| A3 | AND | hard | Triple Lock | A AND B AND C = lit | switches |
+| O0 | OR | discover | Any Light? | 1 + 1 = 2 … → ON OR ON = ON | — |
+| O1 | OR | easy | Porch Lamp | A OR B = lit | switches (three answers) |
+| O2 | OR | medium | Hall Switch | ON [ ] OFF = lit | AND OR |
+| O3 | OR | hard | Quiet Hours | A OR B = dark | switches |
+| N0 | NOT | discover | Opposite Day | 1 − 1 = 0 … → NOT ON = OFF | — |
+| N1 | NOT | easy | Day Sensor | NOT A = lit | switch |
+| N2 | NOT | medium | Night Sensor | [ ] ON = dark | NOT AND OR |
+| N3 | NOT | hard | Guard Lamp | A AND NOT B = lit | switches |
+| F1 | lamp | medium | Signal Box | [ ] OFF [ ] ON = lit | NOT AND OR |
+| F2 | lamp | hard | The Great Lamp | (A OR B) AND NOT C = lit | switches → credits |
 
 **Checker rule:** answers are *evaluated*, never matched against a stored answer, so every working answer
-counts (M5 accepts + and ×; M8 accepts four pairs; L5 accepts NOT/AND and NOT/OR).
+counts (T3 accepts four pairs; A2 and O1 three switch settings; F1 NOT/AND and NOT/OR). A level may carry its
+own `=` sign; then both sides are worked out and must match.
 
 ---
 
@@ -237,9 +275,9 @@ flowchart LR
     MAP -->|click a note| P[Puzzle]
     P -->|paper tag 'map'| MAP
     P -->|solve → 'next' tag| P
-    P -->|after M8| BR[Bit's Eye bridge]
+    P -->|first of each stage| BR[Bit's Eye discover]
     BR -->|next| P
-    P -->|after L8| END[Lighthouse lights · credits]
+    P -->|after F2| END[Lighthouse lights · credits]
     END --> MAP
     T -.->|mailbox flag| LET[Letter → wax seal → update → relaunch]
     MAP -.-> LET
@@ -275,7 +313,7 @@ flowchart TD
     end
 
     subgraph CP3["CP3 · Content"]
-        C3a["3a All 17 levels in levels.json"]
+        C3a["3a All 34 levels in levels.json"]
         C3b["3b Corkboard map +<br/>localStorage progress"]
         C3c["3c World 2: circuits,<br/>switches, room light"]
         C3d["3d Bridge: Bit's Eye"]
@@ -333,20 +371,20 @@ flowchart TD
 | **2c** | `art/pieces.js`, `art/scenery.js` | Only the 5 palette colors on screen | ✅ done |
 | **2d** | `engine/audio.js` | Every juice event has a sound; 0 audio files shipped | ✅ done |
 | **2e** | `engine/juice.js` | Every row of the juice table in section 6 is visible | ✅ done |
-| **3a** | `levels.json` | All 17 levels solvable (unit-tested) | ✅ done |
+| **3a** | `levels.json` | All 34 levels solvable (unit-tested), every stage discover → easy → medium → hard | ✅ done |
 | **3b** | `scenes/map.js`, `engine/save.js` | Progress survives a reload; next note glows | ✅ done |
 | **3c** | logic rendering in `scenes/puzzle.js` | Wires glow; each solve lights one more garland bulb | ✅ done |
-| **3d** | `scenes/bridge.js` | All 4 combos → morph to AND → Keeper's note | ✅ done |
+| **3d** | `scenes/discover.js` | One discover screen per stage (+ − × ÷ order AND OR NOT): try things, board fills, idea gets its name, Keeper's note | ✅ done |
 | **3e** | chalk + hint logic | Reveal after each solve; hint after 2 misses | ✅ done |
 | **3f** | `engine/ui.js` drawer | Sound, music, calm motion, hold-to-erase all work | ✅ done |
-| **3g** | `scenes/ending.js` | L8 → lighthouse lights → credits → back to map | ✅ done |
+| **3g** | `scenes/ending.js` | F2 → lighthouse lights → credits → back to map | ✅ done |
 | **4a** | `src-tauri/`, `app-icon.svg` | `npm run tauri dev` opens the game | 🟡 written, not built yet (needs `npm install` + `npm run icons` + first build) |
 | **4b** | `engine/mail.js`, letter UI | Flag + letter + seal progress (testable in a browser with `?mail=1`) | ✅ UI done · real updater needs 4c–4e |
 | **4c** | signing keys | Keys created, pubkey in `tauri.conf.json`, secrets in the repo | ⬜ needs you (GitHub repo + secrets) |
 | **4d** | `.github/workflows/release.yml` | Tag push builds Win + Mac and uploads `latest.json` | 🟡 written, untested until the repo exists |
 | **4e** | v0.1 → v0.2 | Mailbox update works on Windows **and** Mac; installer < 10 MB | ⬜ |
-| **L10n** | `i18n/{en,fr,ar}.json`, `engine/i18n.js`, title language tags | Every screen in English, French and Arabic (RTL); expressions stay left to right in Western digits; nothing spills its paper | ✅ done (fit audit across all 17 levels, map, drawer, letter, ending, in all 3 languages) |
-| **5a–c** | Playtest | A new player finishes all 17 levels in ~15 min with no instructions | 🟡 browser pass done (all 17 levels solve in-scene, keyboard-only, drawer, mail letter, ending, map hop) · needs real players |
+| **L10n** | `i18n/{en,fr,ar}.json`, `engine/i18n.js`, title language tags | Every screen in English, French and Arabic (RTL); expressions stay left to right in Western digits; nothing spills its paper | ✅ done (fit audit across the levels; redo for the 34-level version, map, drawer, letter, ending, in all 3 languages) |
+| **5a–c** | Playtest | A new player finishes all 34 levels in ~35–40 min with no instructions | 🟡 browser pass done (all 34 levels solve in-scene, hint box, discover screens, en/ar) · needs real players |
 
 ---
 

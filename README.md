@@ -2,7 +2,8 @@
 
 A cozy puzzle game about the gaps between things. Bit, a small brass robot, fixes the Keeper's
 workshop by dropping the missing piece into each machine: first math (+ − × ÷), then logic
-(AND / OR / NOT), until the lighthouse shines again. 17 levels, about 15 minutes.
+(AND / OR / NOT), until the lighthouse shines again. 34 levels in 9 stages; each stage starts with a
+hands-on discovery on Bit's screen, then an easy, a medium and a hard machine.
 
 The design, cast, world, level list and build checkpoints are in [GAME_BIBLE.md](GAME_BIBLE.md).
 
@@ -20,7 +21,7 @@ Dev shortcuts (URL parameters):
 
 | URL | Does |
 |---|---|
-| `/?level=M7` | Jump straight into a level (`M1`–`M8`, `B`, `L1`–`L8`) |
+| `/?level=X2` | Jump straight into a level (`P0`–`X3` math, `A0`–`F2` logic; ids are in `src/levels.json`) |
 | `/?scene=map` · `/?scene=ending` | Open a scene directly |
 | `/?mail=1` | Pretend a new version arrived, to test the mailbox letter |
 
@@ -33,7 +34,7 @@ In the console, `game.debug.puzzle.drop('+', 0)`, `game.debug.puzzle.toggle('A')
 npm test
 ```
 
-The tests parse every level with the checker (`src/engine/check.js`, no `eval`) and prove all 17 are
+The tests parse every level with the checker (`src/engine/check.js`, no `eval`) and prove all of them are
 solvable, that operator precedence is right, and that switch levels never start already solved.
 
 ## Languages
@@ -108,10 +109,10 @@ Every release:
 src/                 the whole game (served as-is, no build step)
   index.html         stage, line-boil filters
   main.js            scene switcher, iris wipe, stage scaling
-  scenes/            title, map, puzzle, bridge, ending
+  scenes/            title, map, puzzle, discover (Bit's screen), hint (dot pictures), lab, ending
   engine/            check (the checker), drag, juice, audio, save, mail, ui
   art/               palette, Bit, pieces, scenery (all SVG drawn in code)
-  levels.json        the 17 levels (logic only; their names and chalk lines are in i18n/)
+  levels.json        the stages and levels (logic only; their names and chalk lines are in i18n/)
   i18n/              en.json, fr.json, ar.json: every word in the game
 src-tauri/           desktop shell: window + updater + process plugins
 tests/               checker and language-file tests (node --test)

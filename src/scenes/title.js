@@ -1,8 +1,9 @@
-// Title: the workshop desk at night. Bit is asleep under the lamp. Click him to start.
+// Title: the apprentice's desk at night. Pip is asleep by the candle. Click Pip, or the Start button under it, to begin.
+// The player's name can be changed later from the settings drawer.
 // Three language tags hang on a rail under the window; picking one redraws the room in that language.
 import { Bit } from '../art/bit.js';
 import { titleBG, mothSVG, jigsawSVG } from '../art/scenery.js';
-import { settingsDrawer, mailbox, languageTags } from '../engine/ui.js';
+import { settingsDrawer, mailbox, languageTags, askName } from '../engine/ui.js';
 import { initAudio } from '../engine/audio.js';
 import { wait } from '../engine/juice.js';
 import { save } from '../engine/save.js';
@@ -28,7 +29,11 @@ export async function enter(root, game, params = {}) {
       <div class="ts-piece">${jigsawSVG()}</div>
     </div>
     <h1 class="sr-only">${t('game.title')}</h1>
+    <div class="title-bit-ring" aria-hidden="true"></div>
     <button class="title-bit asleep" aria-label="${t('title.wake')}"></button>
+    <div class="start-arrow" aria-hidden="true">▼</div>
+    <button class="start-btn" aria-label="${t('title.wake')}"><span class="start-play" aria-hidden="true">▶</span>${t('title.start')}</button>
+
     <div class="zzz" aria-hidden="true"><span>z</span><span>z</span><span>Z</span></div>
     <div class="moth-wrap title-moth">${mothSVG()}</div>
   </div>`;
@@ -51,15 +56,21 @@ export async function enter(root, game, params = {}) {
   if (params.langFocus) langs.el.querySelector('.lang-tag.on')?.focus({ preventScroll: true });
 
   let waking = false;
-  bitBtn.addEventListener('click', async () => {
+
+
+  const start = async () => {
     if (waking) return;
     waking = true;
     initAudio();
+    scene.classList.add('starting');
     scene.querySelector('.zzz').classList.add('gone');
     await bit.wake();
     await wait(200);
+    if (!save.askedName) await askName(scene);
     game.go('map', {}, game.center(bitBtn));
-  });
+  };
+  bitBtn.addEventListener('click', start);
+  scene.querySelector('.start-btn').addEventListener('click', start);
 
   return () => {
     bit.destroy();

@@ -8,6 +8,7 @@ import { Bit } from '../art/bit.js';
 import { pieceSVG, switchSVG, bulbSVG, spoken } from '../art/pieces.js';
 import { workshopBG, lighthouseBG, hangingLampSVG, mothSVG, machineFrame, iconSVG, tagSVG } from '../art/scenery.js';
 import { t, nt, expr, has, levelName, list, chalkUnits, fitText } from '../engine/i18n.js';
+import { showLesson } from './lesson.js';
 
 const MAX_ROW = 900;
 const LOGIC_IDS = ['L1', 'L2', 'L3', 'L4', 'L5', 'L6', 'L7', 'L8'];
@@ -99,6 +100,7 @@ export async function enter(root, game, { id }) {
       </div>
     </div>
     <div class="bit-spot"></div>
+    <div class="bit-say" aria-live="polite" hidden></div>
     ${drawer.length
       ? `<div class="piece-drawer"><div class="pd-tray">${drawer
           .map((t, i) => `<div class="compartment comp-${pieceKind}" data-c="${i}"></div>`)
@@ -146,6 +148,127 @@ export async function enter(root, game, { id }) {
 
   const gazeHome = () => game.center(machine);
 
+  // ---------- adventure: Bit walks, fetches and carries ----------
+  const spot = scene.querySelector('.bit-spot');
+  const bubble = scene.querySelector('.bit-say');
+  const SPOT_W = 210;
+  const MIN_X = 12;
+  const MAX_X = 1280 - SPOT_W - 12;
+  let bitX = 26;
+  let walking = false;
+  let walkId = 0;
+  const bitCenterX = () => bitX + SPOT_W / 2;
+  const carryPt = () => ({ x: bitCenterX(), y: 352 });
+  function placeBit() {
+    spot.style.left = `${bitX}px`;
+    bubble.style.left = `${Math.min(Math.max(bitCenterX(), 170), 1110)}px`;
+    if (kbHeld && !kbHeld.busy && document.activeElement?.classList.contains('socket') !== true) {
+      const c = carryPt();
+      kbHeld.x = c.x;
+      kbHeld.y = c.y + Math.sin(performance.now() / 90) * 3;
+      kbHeld.rot = -4;
+      render(kbHeld);
+    }
+  }
+  async function walkTo(cx) {
+    const to = Math.min(MAX_X, Math.max(MIN_X, cx - SPOT_W / 2));
+    const from = bitX;
+    const dist = Math.abs(to - from);
+    if (dist < 4) return;
+    const id = ++walkId;
+    walking = true;
+    spot.classList.add('walking');
+    spot.classList.toggle('face-left', to < from);
+    await tween(motion.reduced ? 80 : Math.min(1400, 180 + dist * 1.5), (k) => {
+      if (id !== walkId) return;
+      bitX = from + (to - from) * k;
+      placeBit();
+    }, ease.inOutSine);
+    if (id !== walkId) return;
+    walking = false;
+    spot.classList.remove('walking');
+  }
+  let sayTimer = 0;
+  function say(text, ms = 3200) {
+    if (!alive) return;
+    bubble.innerHTML = text;
+    bubble.hidden = false;
+    bubble.classList.remove('pop');
+    void bubble.offsetWidth;
+    bubble.classList.add('pop');
+    clearTimeout(sayTimer);
+    sayTimer = setTimeout(() => (bubble.hidden = true), ms);
+  }
+  cleanups.push(() => clearTimeout(sayTimer));
+
+  async function fetchPiece(p, { kb = false } = {}) {
+    if (locked || solved || p.busy || walking) return;
+    if (p === kbHeld) {
+      // Tapping the part Bit holds puts it in the nearest empty gap.
+      const free = sockets.filter((x) => !x.piece);
+      const s = (free.length ? free : sockets).reduce((b, x) =>
+        !b || Math.abs(game.center(x.el).x - bitCenterX()) < Math.abs(game.center(b.el).x - bitCenterX()) ? x : b, null);
+      if (s) kbDrop(s);
+      return;
+    }
+    if (kbHeld) {
+      const old = kbHeld;
+      kbHeld = null;
+      flyHome(old, { quiet: true });
+    }
+    p.busy = true;
+    bit.lookAt({ x: p.x, y: p.y }, game);
+    await walkTo(p.x);
+    if (!alive) return;
+    detach(p);
+    lift(p);
+    const x0 = p.x;
+    const y0 = p.y;
+    await tween(260, (k) => {
+      const c = carryPt();
+      p.x = x0 + (c.x - x0) * k;
+      p.y = y0 + (c.y - y0) * k - Math.sin(Math.PI * k) * 60;
+      render(p);
+    }, ease.linear);
+    if (!alive) return;
+    p.busy = false;
+    kbHeld = p;
+    bit.hop?.();
+    bit.lookAt(gazeHome(), game);
+    sockets.forEach((s) => (s.el.tabIndex = 0));
+    say(t('adventure.carry'), 2600);
+    if (kb) (sockets.find((s) => !s.piece) || sockets[0]).el.focus({ preventScroll: true });
+  }
+
+  // Walk with the arrow keys (or A / D); Space or E picks up the nearest part or drops it in the nearest gap.
+  const nearest = (list, x) => list.reduce((b, it) => (!b || Math.abs(it.x - x) < Math.abs(b.x - x) ? it : b), null);
+  const onWalkKey = (e) => {
+    if (locked || solved || game.overlay.childElementCount || scene.querySelector('.lesson-card')) return;
+    const k = e.key;
+    if (k === 'ArrowLeft' || k === 'ArrowRight' || k === 'a' || k === 'd') {
+      if (document.activeElement?.classList.contains('socket')) return;
+      e.preventDefault();
+      walkTo(bitCenterX() + (k === 'ArrowLeft' || k === 'a' ? -140 : 140));
+    } else if ((k === ' ' || k === 'e') && !(e.target instanceof HTMLButtonElement)) {
+      e.preventDefault();
+      if (kbHeld) {
+        const s = nearest(sockets.filter((x) => !x.piece).map((x) => ({ s: x, x: game.center(x.el).x })), bitCenterX());
+        if (s) kbDrop(s.s);
+      } else {
+        const p = nearest([...pieces].filter((q) => !q.socket && !q.busy), bitCenterX());
+        if (p) fetchPiece(p);
+      }
+    }
+  };
+  window.addEventListener('keydown', onWalkKey);
+  cleanups.push(() => window.removeEventListener('keydown', onWalkKey));
+  // Tapping the floor walks Bit there.
+  scene.addEventListener('click', (e) => {
+    if (locked || solved || e.target.closest('button, .socket, .switch, .lesson-card')) return;
+    const pt = game.toStage(e.clientX, e.clientY);
+    if (pt.y > 330) walkTo(pt.x);
+  });
+
   // ---------- pieces ----------
   const render = (p) => {
     p.el.style.transform = `translate(${p.x}px, ${p.y}px) translate(-50%, -50%) rotate(${p.rot}deg) scale(${p.sc})`;
@@ -162,11 +285,11 @@ export async function enter(root, game, { id }) {
     const p = { el, token: comp.token, home: ci, x: c.x, y: c.y, rot: 0, sc: pop ? 0.2 : 1, socket: null, busy: false };
     comp.piece = p;
     render(p);
-    el.addEventListener('pointerdown', (e) => grab(p, e));
+    el.addEventListener('click', () => fetchPiece(p));
     el.addEventListener('keydown', (e) => {
       if (e.key === 'Enter' || e.key === ' ') {
         e.preventDefault();
-        kbPick(p);
+        fetchPiece(p, { kb: true });
       }
     });
     if (hintComp === comp) el.classList.add('hinted');
@@ -348,10 +471,13 @@ export async function enter(root, game, { id }) {
     });
     bit.lookAt(c, game);
   }
-  function kbDrop(s) {
+  async function kbDrop(s) {
     const p = kbHeld;
-    kbHeld = null;
+    if (!p || walking) return;
     sockets.forEach((x) => (x.el.tabIndex = -1));
+    await walkTo(game.center(s.el).x);
+    if (!alive || kbHeld !== p) return;
+    kbHeld = null;
     placeInSocket(p, s).then(() => {
       const next = sockets.find((x) => !x.piece);
       const firstPiece = [...pieces].find((q) => !q.socket && !q.busy);
@@ -398,6 +524,7 @@ export async function enter(root, game, { id }) {
 
   row.querySelectorAll('.switch.live').forEach((el) => {
     el.addEventListener('click', () => {
+      if (!solved) walkTo(game.center(el).x);
       if (locked || solved) return;
       const name = el.dataset.name;
       sw[name] = !sw[name];
@@ -451,6 +578,9 @@ export async function enter(root, game, { id }) {
     sfx.sputter();
     shake(machineAnim, 7, 380);
     printTicket(r);
+    if (r.fits === false) say(t('adventure.noFit'), 4200);
+    else if (world === 'math') say(t('adventure.wrongMath', { got: `[[${formatValue(r.value, 'math')}]]`, want: `[[${level.target}]]` }), 4800);
+    else say(t('adventure.wrongLogic', { got: `[[${r.value ? 'ON' : 'OFF'}]]`, want: `[[${level.target ? 'ON' : 'OFF'}]]` }), 4800);
     await wait(560);
     if (!alive) return;
     const flying = sockets
@@ -474,6 +604,7 @@ export async function enter(root, game, { id }) {
 
   // ---------- hints: Bit looks at the right piece ----------
   let hintComp = null;
+  let hintSaid = false;
   function clearHint() {
     hintComp = null;
     scene.querySelectorAll('.hinted').forEach((el) => el.classList.remove('hinted'));
@@ -502,6 +633,10 @@ export async function enter(root, game, { id }) {
     if (!hintComp) return;
     hintComp.el.classList.add('hinted');
     hintComp.piece?.el.classList.add('hinted');
+    if (!hintSaid) {
+      hintSaid = true;
+      setTimeout(() => alive && !solved && say(t('adventure.hint'), 4200), 1800);
+    }
     bit.lookAt(game.center(hintComp.el), game);
   }
 
@@ -567,6 +702,7 @@ export async function enter(root, game, { id }) {
     if (world === 'math') steam(game.fx, game.center(machine.querySelector('.gear-a')).x, game.rect(machine).y + 30, 5);
     if (level.surprise) bit.surprise();
     else bit.hop();
+    say(t('adventure.win'), 3600);
     if (world === 'logic') {
       const i = LOGIC_IDS.indexOf(level.id);
       const gb = scene.querySelector(`.gb[data-i="${i}"]`);
@@ -637,11 +773,15 @@ export async function enter(root, game, { id }) {
   }
   await wait(motion.reduced ? 50 : 600);
   if (!alive) return () => {};
+  await showLesson(scene, level.id, { world });
+  if (!alive) return () => {};
   for (let i = 0; i < comps.length; i++) {
     makePiece(i);
     await wait(70);
   }
   locked = false;
+  placeBit();
+  say(switchMode ? t('adventure.switches') : t('adventure.intro', { machine: levelName(level.id) }), 4200);
 
   // Debug/test hook: lets automated playtests solve levels without a mouse.
   game.debug.puzzle = {

@@ -1,12 +1,23 @@
 {
-  "meta": { "code": "en", "name": "English", "dir": "ltr" },
-  "notation": { "AND": "AND", "OR": "OR", "NOT": "NOT", "ON": "ON", "OFF": "OFF" },
-
+  "meta": {
+    "code": "en",
+    "name": "English",
+    "dir": "ltr"
+  },
+  "notation": {
+    "AND": "AND",
+    "OR": "OR",
+    "NOT": "NOT",
+    "ON": "ON",
+    "OFF": "OFF"
+  },
   "game": {
     "title": "Missing Piece",
     "bootError": "Bit couldn’t find the level list."
   },
-  "cast": { "glim": "Old Glim" },
+  "cast": {
+    "glim": "Old Glim"
+  },
   "common": {
     "map": "map",
     "backToMap": "Back to the map",
@@ -18,14 +29,12 @@
     "backHome": "Back to the start",
     "listSep": ", "
   },
-
   "title": {
     "line1": "Missing",
     "line2": "Piece",
     "wake": "Wake Bit up to start",
     "language": "Language"
   },
-
   "map": {
     "stamp": "fixed",
     "heading": "Bit’s Fix-It List",
@@ -38,7 +47,6 @@
     "lighthouseAria": "The lighthouse",
     "watchAgain": "Watch the lighthouse again"
   },
-
   "puzzle": {
     "gap": "Empty gap {n}",
     "equals": "equals",
@@ -53,8 +61,12 @@
     "theLight": "the light!",
     "lightAria": "Light the lighthouse"
   },
-  "spoken": { "+": "plus", "−": "minus", "×": "times", "÷": "divided by" },
-
+  "spoken": {
+    "+": "plus",
+    "−": "minus",
+    "×": "times",
+    "÷": "divided by"
+  },
   "bridge": {
     "first": "First number: {v}",
     "second": "Second number: {v}",
@@ -66,33 +78,94 @@
     "sign": "— K.",
     "toLighthouse": "to the lighthouse"
   },
-
   "ending": {
     "credits": [
-      ["big", "Missing Piece"],
-      ["", "a tiny game about the gaps between things"],
-      ["gap", ""],
-      ["h", "Starring"],
-      ["", "Bit, the fix-it robot"],
-      ["", "Wick, the moth"],
-      ["", "Old Glim, the lighthouse"],
-      ["gap", ""],
-      ["h", "Mail"],
-      ["", "Penny, Glimmer Point Post"],
-      ["gap", ""],
-      ["h", "Machines and notes"],
-      ["", "the Keeper (away at sea)"],
-      ["gap", ""],
-      ["h", "Fixed tonight"],
-      ["", "8 machines · 1 eye · 8 circuits"],
-      ["gap", ""],
-      ["", "Math is how machines count."],
-      ["", "Logic is how they decide."],
-      ["gap", ""],
-      ["big", "Thank you for playing"]
+      [
+        "big",
+        "Missing Piece"
+      ],
+      [
+        "",
+        "a tiny game about the gaps between things"
+      ],
+      [
+        "gap",
+        ""
+      ],
+      [
+        "h",
+        "Starring"
+      ],
+      [
+        "",
+        "Bit, the fix-it robot"
+      ],
+      [
+        "",
+        "Wick, the moth"
+      ],
+      [
+        "",
+        "Old Glim, the lighthouse"
+      ],
+      [
+        "gap",
+        ""
+      ],
+      [
+        "h",
+        "Mail"
+      ],
+      [
+        "",
+        "Penny, Glimmer Point Post"
+      ],
+      [
+        "gap",
+        ""
+      ],
+      [
+        "h",
+        "Machines and notes"
+      ],
+      [
+        "",
+        "the Keeper (away at sea)"
+      ],
+      [
+        "gap",
+        ""
+      ],
+      [
+        "h",
+        "Fixed tonight"
+      ],
+      [
+        "",
+        "8 machines · 1 eye · 8 circuits"
+      ],
+      [
+        "gap",
+        ""
+      ],
+      [
+        "",
+        "Math is how machines count."
+      ],
+      [
+        "",
+        "Logic is how they decide."
+      ],
+      [
+        "gap",
+        ""
+      ],
+      [
+        "big",
+        "Thank you for playing"
+      ]
     ]
   },
-
   "drawer": {
     "group": "Settings",
     "front": "Settings drawer",
@@ -102,7 +175,6 @@
     "erase": "hold to erase",
     "eraseAria": "Erase progress: press and hold"
   },
-
   "mail": {
     "post": "POST",
     "empty": "Mailbox (empty)",
@@ -117,24 +189,135 @@
     "done": "All fitted. Restarting the workshop…",
     "failed": "The parcel got soggy on the way. Try again later."
   },
-
   "levels": {
-    "M1": { "name": "The Kettle" },
-    "M2": { "name": "Cuckoo Clock" },
-    "M3": { "name": "Gear Press" },
-    "M4": { "name": "Bread Slicer" },
-    "M5": { "name": "Twin Bellows", "reveal": "[[2 + 2 = 4]] … and [[2 × 2 = 4]] too!" },
-    "M6": { "name": "Mystery Crate", "reveal": "[[x + 4 = 9  →  x = {0}]]" },
-    "M7": { "name": "Conveyor Belt", "reveal": "[[2 {0} 3 {1} 1 = 7]]  ([[×]] goes first!)" },
-    "M8": { "name": "Window Frame", "reveal": "[[{0} × {1} = 12]]  (so do {others})" },
-    "B": { "name": "Bit’s Eye" },
-    "L1": { "name": "Porch Lamp" },
-    "L2": { "name": "Stair Light" },
-    "L3": { "name": "Hall Switch" },
-    "L4": { "name": "Day Sensor" },
-    "L5": { "name": "Signal Box" },
-    "L6": { "name": "Twin Keys", "reveal": "[[A AND B]] is [[ON]] only when both are [[ON]]" },
-    "L7": { "name": "Quiet Hours", "reveal": "[[A OR B]] is [[OFF]] only when both are [[OFF]]" },
-    "L8": { "name": "The Great Lamp", "reveal": "[[(A OR B) AND NOT C = ON]]" }
+    "M1": {
+      "name": "The Kettle"
+    },
+    "M2": {
+      "name": "Cuckoo Clock"
+    },
+    "M3": {
+      "name": "Gear Press"
+    },
+    "M4": {
+      "name": "Bread Slicer"
+    },
+    "M5": {
+      "name": "Twin Bellows",
+      "reveal": "[[2 + 2 = 4]] … and [[2 × 2 = 4]] too!"
+    },
+    "M6": {
+      "name": "Mystery Crate",
+      "reveal": "[[x + 4 = 9  →  x = {0}]]"
+    },
+    "M7": {
+      "name": "Conveyor Belt",
+      "reveal": "[[2 {0} 3 {1} 1 = 7]]  ([[×]] goes first!)"
+    },
+    "M8": {
+      "name": "Window Frame",
+      "reveal": "[[{0} × {1} = 12]]  (so do {others})"
+    },
+    "B": {
+      "name": "Bit’s Eye"
+    },
+    "L1": {
+      "name": "Porch Lamp"
+    },
+    "L2": {
+      "name": "Stair Light"
+    },
+    "L3": {
+      "name": "Hall Switch"
+    },
+    "L4": {
+      "name": "Day Sensor"
+    },
+    "L5": {
+      "name": "Signal Box"
+    },
+    "L6": {
+      "name": "Twin Keys",
+      "reveal": "[[A AND B]] is [[ON]] only when both are [[ON]]"
+    },
+    "L7": {
+      "name": "Quiet Hours",
+      "reveal": "[[A OR B]] is [[OFF]] only when both are [[OFF]]"
+    },
+    "L8": {
+      "name": "The Great Lamp",
+      "reveal": "[[(A OR B) AND NOT C = ON]]"
+    }
+  },
+  "adventure": {
+    "lesson": "Today’s idea",
+    "go": "Let’s go!",
+    "controls": "Pick a part and Bit fetches it. Or walk with ← → and press Space.",
+    "intro": "The {machine} is broken! Which part should I bring?",
+    "carry": "Got it! Which gap does it go in?",
+    "wrongMath": "Hmm, that made {got}, but we need {want}. Good try! Let’s pick another part.",
+    "wrongLogic": "The lamp stayed {got}. We need it {want}. Let’s try something else!",
+    "noFit": "Oops, those parts don’t fit together. Let’s try again!",
+    "hint": "Psst! Look at the glowing part. Remember today’s idea?",
+    "win": "We fixed it! You did that!",
+    "switches": "Tap a switch and I’ll flip it. Can we light the lamp?"
+  },
+  "lessons": {
+    "plus": {
+      "title": "Adding",
+      "body": "Plus [[+]] puts groups together. 3 dots and 2 dots make 5 dots."
+    },
+    "minus": {
+      "title": "Taking away",
+      "body": "Minus [[−]] takes some away. Start with 5, take away 2, and 3 are left."
+    },
+    "times": {
+      "title": "Groups of",
+      "body": "Times [[×]] means “groups of”. 2 groups of 3 make 6."
+    },
+    "divide": {
+      "title": "Sharing",
+      "body": "Divide [[÷]] shares fairly. 6 shared into 2 groups gives 3 each."
+    },
+    "twoWays": {
+      "title": "Two ways",
+      "body": "Sometimes two different parts both work. 2 + 2 and 2 × 2 both make 4!"
+    },
+    "numberGap": {
+      "title": "A number is missing",
+      "body": "Now the gap needs a number. What plus 2 makes 5? Count up from 2 to 5."
+    },
+    "twoGaps": {
+      "title": "Two gaps",
+      "body": "Two parts this time. Machines do × before +, so 2 × 3 + 1 is 6 + 1."
+    },
+    "manyAnswers": {
+      "title": "Many answers",
+      "body": "More than one pair can be right. 2 × 6 and 3 × 4 both make 12."
+    },
+    "and": {
+      "title": "The AND gate",
+      "body": "[[AND]] lights the lamp only when both inputs are [[ON]]."
+    },
+    "or": {
+      "title": "The OR gate",
+      "body": "[[OR]] lights the lamp when at least one input is [[ON]]."
+    },
+    "not": {
+      "title": "The NOT gate",
+      "body": "[[NOT]] flips a value: [[ON]] becomes [[OFF]], [[OFF]] becomes [[ON]]."
+    },
+    "combine": {
+      "title": "Teamwork",
+      "body": "Gates can work together. Solve the inside part first, then the rest."
+    },
+    "switches": {
+      "title": "Your turn to flip",
+      "body": "Now you set the inputs. [[AND]] needs both switches [[ON]]."
+    },
+    "orOff": {
+      "title": "Keeping it dark",
+      "body": "To keep an [[OR]] lamp dark, every input must be [[OFF]]."
+    }
   }
 }

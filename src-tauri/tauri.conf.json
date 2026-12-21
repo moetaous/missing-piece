@@ -27,7 +27,7 @@
   "bundle": {
     "active": true,
     "targets": ["app", "dmg", "nsis"],
-    "createUpdaterArtifacts": true,
+    "createUpdaterArtifacts": false,
     "category": "Game",
     "shortDescription": "A cozy puzzle about the gaps between things.",
     "longDescription": "Help Bit the robot fix the Keeper's workshop and relight the lighthouse by dropping the missing piece into each machine: first math, then logic.",

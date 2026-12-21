@@ -1,0 +1,21 @@
+{
+  "name": "missing-piece-landing",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "description": "Landing page for Missing Piece. Separate from the game: nothing here is shipped in the app.",
+  "scripts": {
+    "copy-game": "rm -rf public/play && cp -R ../src public/play",
+    "dev": "npm run copy-game && vite",
+    "build": "npm run copy-game && vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^5.0.0",
+    "vite": "^7.0.0"
+  }
+}

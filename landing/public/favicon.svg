@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <!-- Bit's head on a night tile. Source for `npm run icons` (tauri icon). Palette: night, lamp, brass, paper, ink. -->
+  <rect x="64" y="64" width="896" height="896" rx="200" fill="#1f2b4d"/>
+  <circle cx="232" cy="232" r="10" fill="#f5ead3" opacity=".8"/>
+  <circle cx="808" cy="196" r="7" fill="#f5ead3" opacity=".6"/>
+  <circle cx="842" cy="760" r="8" fill="#f5ead3" opacity=".5"/>
+  <circle cx="190" cy="700" r="6" fill="#f5ead3" opacity=".55"/>
+  <g stroke="#2b2233" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M512 330 L512 230" stroke-width="26" fill="none"/>
+    <circle cx="512" cy="204" r="44" fill="#ffcc5c" stroke-width="22"/>
+    <circle cx="214" cy="560" r="48" fill="#c4883a" stroke-width="22"/>
+    <circle cx="810" cy="560" r="48" fill="#c4883a" stroke-width="22"/>
+    <rect x="234" y="320" width="556" height="470" rx="132" fill="#c4883a" stroke-width="26"/>
+    <rect x="300" y="384" width="424" height="342" rx="96" fill="#1f2b4d" stroke-width="20"/>
+    <circle cx="512" cy="555" r="96" fill="#ffcc5c" stroke-width="20"/>
+    <circle cx="530" cy="568" r="40" fill="#2b2233" stroke="none"/>
+  </g>
+  <circle cx="478" cy="512" r="18" fill="#f5ead3"/>
+</svg>

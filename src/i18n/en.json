@@ -1,0 +1,140 @@
+{
+  "meta": { "code": "en", "name": "English", "dir": "ltr" },
+  "notation": { "AND": "AND", "OR": "OR", "NOT": "NOT", "ON": "ON", "OFF": "OFF" },
+
+  "game": {
+    "title": "Missing Piece",
+    "bootError": "Bit couldn’t find the level list."
+  },
+  "cast": { "glim": "Old Glim" },
+  "common": {
+    "map": "map",
+    "backToMap": "Back to the map",
+    "next": "next",
+    "nextAria": "Next: {name}",
+    "on": "ON",
+    "off": "OFF",
+    "home": "home",
+    "backHome": "Back to the start",
+    "listSep": ", "
+  },
+
+  "title": {
+    "line1": "Missing",
+    "line2": "Piece",
+    "wake": "Wake Bit up to start",
+    "language": "Language"
+  },
+
+  "map": {
+    "stamp": "fixed",
+    "heading": "Bit’s Fix-It List",
+    "count": "{n} of {total} fixed",
+    "fixed": "{name}, fixed",
+    "notYet": "{name}, not yet",
+    "nextUp": "{name}, next up",
+    "workshop": "the workshop",
+    "lighthouse": "the lighthouse",
+    "lighthouseAria": "The lighthouse",
+    "watchAgain": "Watch the lighthouse again"
+  },
+
+  "puzzle": {
+    "gap": "Empty gap {n}",
+    "equals": "equals",
+    "switch": "Switch {name}",
+    "lampWant": "The lamp should be {state}",
+    "lit": "lit",
+    "dark": "dark",
+    "noFit": "doesn’t fit",
+    "got": "got [[{v}]]",
+    "lamp": "lamp",
+    "piece": "{name} piece",
+    "theLight": "the light!",
+    "lightAria": "Light the lighthouse"
+  },
+  "spoken": { "+": "plus", "−": "minus", "×": "times", "÷": "divided by" },
+
+  "bridge": {
+    "first": "First number: {v}",
+    "second": "Second number: {v}",
+    "times": "times",
+    "switchState": "Switch: {state}",
+    "number": "Number: {v}",
+    "key": "[[ON = 1 · OFF = 0]]",
+    "note": "Logic is math with only two numbers.",
+    "sign": "— K.",
+    "toLighthouse": "to the lighthouse"
+  },
+
+  "ending": {
+    "credits": [
+      ["big", "Missing Piece"],
+      ["", "a tiny game about the gaps between things"],
+      ["gap", ""],
+      ["h", "Starring"],
+      ["", "Bit, the fix-it robot"],
+      ["", "Wick, the moth"],
+      ["", "Old Glim, the lighthouse"],
+      ["gap", ""],
+      ["h", "Mail"],
+      ["", "Penny, Glimmer Point Post"],
+      ["gap", ""],
+      ["h", "Machines and notes"],
+      ["", "the Keeper (away at sea)"],
+      ["gap", ""],
+      ["h", "Fixed tonight"],
+      ["", "8 machines · 1 eye · 8 circuits"],
+      ["gap", ""],
+      ["", "Math is how machines count."],
+      ["", "Logic is how they decide."],
+      ["gap", ""],
+      ["big", "Thank you for playing"]
+    ]
+  },
+
+  "drawer": {
+    "group": "Settings",
+    "front": "Settings drawer",
+    "sound": "sound",
+    "music": "music",
+    "calm": "calm motion",
+    "erase": "hold to erase",
+    "eraseAria": "Erase progress: press and hold"
+  },
+
+  "mail": {
+    "post": "POST",
+    "empty": "Mailbox (empty)",
+    "arrived": "Mailbox: a letter arrived, version {v}",
+    "heading": "New parts arrived!",
+    "version": "version [[{v}]]",
+    "defaultBody": "Some shiny new parts for the workshop.",
+    "sampleBody": "5 new machines for the workshop, and Wick found a new lamp to circle.",
+    "sign": "— Penny, Glimmer Point Post",
+    "seal": "Break the seal to install the new parts",
+    "unpacking": "Unpacking the new parts…",
+    "done": "All fitted. Restarting the workshop…",
+    "failed": "The parcel got soggy on the way. Try again later."
+  },
+
+  "levels": {
+    "M1": { "name": "The Kettle" },
+    "M2": { "name": "Cuckoo Clock" },
+    "M3": { "name": "Gear Press" },
+    "M4": { "name": "Bread Slicer" },
+    "M5": { "name": "Twin Bellows", "reveal": "[[2 + 2 = 4]] … and [[2 × 2 = 4]] too!" },
+    "M6": { "name": "Mystery Crate", "reveal": "[[x + 4 = 9  →  x = {0}]]" },
+    "M7": { "name": "Conveyor Belt", "reveal": "[[2 {0} 3 {1} 1 = 7]]  ([[×]] goes first!)" },
+    "M8": { "name": "Window Frame", "reveal": "[[{0} × {1} = 12]]  (so do {others})" },
+    "B": { "name": "Bit’s Eye" },
+    "L1": { "name": "Porch Lamp" },
+    "L2": { "name": "Stair Light" },
+    "L3": { "name": "Hall Switch" },
+    "L4": { "name": "Day Sensor" },
+    "L5": { "name": "Signal Box" },
+    "L6": { "name": "Twin Keys", "reveal": "[[A AND B]] is [[ON]] only when both are [[ON]]" },
+    "L7": { "name": "Quiet Hours", "reveal": "[[A OR B]] is [[OFF]] only when both are [[OFF]]" },
+    "L8": { "name": "The Great Lamp", "reveal": "[[(A OR B) AND NOT C = ON]]" }
+  }
+}

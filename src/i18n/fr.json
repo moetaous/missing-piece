@@ -1,0 +1,140 @@
+{
+  "meta": { "code": "fr", "name": "Français", "dir": "ltr" },
+  "notation": { "AND": "ET", "OR": "OU", "NOT": "NON", "ON": "ON", "OFF": "OFF" },
+
+  "game": {
+    "title": "La pièce manquante",
+    "bootError": "Bit n’a pas trouvé la liste des niveaux."
+  },
+  "cast": { "glim": "le vieux Glim" },
+  "common": {
+    "map": "carte",
+    "backToMap": "Retour à la carte",
+    "next": "suite",
+    "nextAria": "Suivant\u00a0: {name}",
+    "on": "ON",
+    "off": "OFF",
+    "home": "accueil",
+    "backHome": "Retour à l’accueil",
+    "listSep": ", "
+  },
+
+  "title": {
+    "line1": "La pièce",
+    "line2": "manquante",
+    "wake": "Réveille Bit pour commencer",
+    "language": "Langue"
+  },
+
+  "map": {
+    "stamp": "réparé",
+    "heading": "Les réparations de Bit",
+    "count": "Réparé\u00a0: {n} sur {total}",
+    "fixed": "{name}\u00a0: réparation faite",
+    "notYet": "{name}, pas encore",
+    "nextUp": "{name}, à réparer",
+    "workshop": "l’atelier",
+    "lighthouse": "le phare",
+    "lighthouseAria": "Le phare",
+    "watchAgain": "Revoir le phare"
+  },
+
+  "puzzle": {
+    "gap": "Trou vide {n}",
+    "equals": "égale",
+    "switch": "Interrupteur {name}",
+    "lampWant": "La lampe doit être {state}",
+    "lit": "allumée",
+    "dark": "éteinte",
+    "noFit": "ça ne va pas",
+    "got": "donne [[{v}]]",
+    "lamp": "lampe",
+    "piece": "pièce {name}",
+    "theLight": "la lumière\u00a0!",
+    "lightAria": "Allumer le phare"
+  },
+  "spoken": { "+": "plus", "−": "moins", "×": "fois", "÷": "divisé par" },
+
+  "bridge": {
+    "first": "Premier nombre\u00a0: {v}",
+    "second": "Deuxième nombre\u00a0: {v}",
+    "times": "fois",
+    "switchState": "Interrupteur\u00a0: {state}",
+    "number": "Nombre\u00a0: {v}",
+    "key": "[[ON = 1 · OFF = 0]]",
+    "note": "La logique, ce sont des maths avec seulement deux nombres.",
+    "sign": "— G.",
+    "toLighthouse": "vers le phare"
+  },
+
+  "ending": {
+    "credits": [
+      ["big", "La pièce manquante"],
+      ["", "un petit jeu sur ce qui manque entre les choses"],
+      ["gap", ""],
+      ["h", "Avec"],
+      ["", "Bit, le robot réparateur"],
+      ["", "Mèche, le papillon de nuit"],
+      ["", "le vieux Glim, le phare"],
+      ["gap", ""],
+      ["h", "Courrier"],
+      ["", "Penny, Poste de la Pointe-aux-Lueurs"],
+      ["gap", ""],
+      ["h", "Machines et notes"],
+      ["", "le Gardien (parti en mer)"],
+      ["gap", ""],
+      ["h", "Réparé ce soir"],
+      ["", "8 machines · 1 œil · 8 circuits"],
+      ["gap", ""],
+      ["", "Les machines comptent avec les maths."],
+      ["", "Elles décident avec la logique."],
+      ["gap", ""],
+      ["big", "Merci d’avoir joué\u00a0!"]
+    ]
+  },
+
+  "drawer": {
+    "group": "Réglages",
+    "front": "Tiroir des réglages",
+    "sound": "son",
+    "music": "musique",
+    "calm": "mouvement doux",
+    "erase": "maintenir pour effacer",
+    "eraseAria": "Effacer la progression\u00a0: maintenir appuyé"
+  },
+
+  "mail": {
+    "post": "POSTE",
+    "empty": "Boîte aux lettres (vide)",
+    "arrived": "Boîte aux lettres\u00a0: une lettre est arrivée, version {v}",
+    "heading": "Un colis est arrivé\u00a0!",
+    "version": "version [[{v}]]",
+    "defaultBody": "De nouvelles pièces toutes brillantes pour l’atelier.",
+    "sampleBody": "5 nouvelles machines pour l’atelier, et Mèche a trouvé une nouvelle lampe où voleter.",
+    "sign": "— Penny, Poste de la Pointe-aux-Lueurs",
+    "seal": "Brise le sceau pour installer les nouvelles pièces",
+    "unpacking": "On déballe les nouvelles pièces…",
+    "done": "Tout est en place. L’atelier redémarre…",
+    "failed": "Le colis a pris l’eau en route. Réessaie plus tard."
+  },
+
+  "levels": {
+    "M1": { "name": "La bouilloire" },
+    "M2": { "name": "Le coucou" },
+    "M3": { "name": "La presse" },
+    "M4": { "name": "La trancheuse" },
+    "M5": { "name": "Les soufflets", "reveal": "[[2 + 2 = 4]]… et [[2 × 2 = 4]] aussi\u00a0!" },
+    "M6": { "name": "La caisse mystère", "reveal": "[[x + 4 = 9  →  x = {0}]]" },
+    "M7": { "name": "Le tapis roulant", "reveal": "[[2 {0} 3 {1} 1 = 7]]  ([[×]] d’abord\u00a0!)" },
+    "M8": { "name": "La fenêtre", "reveal": "[[{0} × {1} = 12]]  (tout comme {others})" },
+    "B": { "name": "L’œil de Bit" },
+    "L1": { "name": "La lampe du perron" },
+    "L2": { "name": "La lampe d’escalier" },
+    "L3": { "name": "L’interrupteur" },
+    "L4": { "name": "Le capteur de jour" },
+    "L5": { "name": "Le poste d’aiguillage" },
+    "L6": { "name": "Les deux clés", "reveal": "[[A AND B]] ne vaut [[ON]] que si les deux valent [[ON]]" },
+    "L7": { "name": "Les heures calmes", "reveal": "[[A OR B]] ne vaut [[OFF]] que si les deux valent [[OFF]]" },
+    "L8": { "name": "La grande lampe", "reveal": "[[(A OR B) AND NOT C = ON]]" }
+  }
+}

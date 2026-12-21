@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Missing Piece</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- Line boil: three displacement filters with different seeds, swapped at 8 fps by main.js. -->
+    <svg class="defs" aria-hidden="true" width="0" height="0">
+      <defs>
+        <filter id="boil0">
+          <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="2" result="n" />
+          <feDisplacementMap in="SourceGraphic" in2="n" scale="3.4" xChannelSelector="R" yChannelSelector="G" />
+        </filter>
+        <filter id="boil1">
+          <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7" result="n" />
+          <feDisplacementMap in="SourceGraphic" in2="n" scale="3.4" xChannelSelector="R" yChannelSelector="G" />
+        </filter>
+        <filter id="boil2">
+          <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="13" result="n" />
+          <feDisplacementMap in="SourceGraphic" in2="n" scale="3.4" xChannelSelector="R" yChannelSelector="G" />
+        </filter>
+      </defs>
+    </svg>
+
+    <main id="stage">
+      <div id="scene"></div>
+      <div id="fx" aria-hidden="true"></div>
+      <div id="paper" aria-hidden="true"></div>
+      <div id="overlay"></div>
+      <div id="iris" aria-hidden="true"></div>
+    </main>
+
+    <noscript>Missing Piece needs JavaScript to run.</noscript>
+    <script type="module" src="main.js"></script>
+  </body>
+</html>

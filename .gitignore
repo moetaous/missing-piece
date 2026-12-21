@@ -1,0 +1,8 @@
+node_modules/
+src-tauri/target/
+src-tauri/gen/
+# made by `npm run icons` from app-icon.svg (CI makes them too)
+src-tauri/icons/
+# never commit the updater signing key
+*.key
+.DS_Store

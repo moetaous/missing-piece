@@ -40,7 +40,7 @@ export function normalize(tok) {
 
 export function tokenize(src) {
   const s = String(src);
-  const re = /\s*(\d+(?:\.\d+)?|[A-Za-z]+|[()+\-−×÷*/?])/y;
+  const re = /\s*(\d+(?:\.\d+)?|[A-Za-z]+|[()+\-−×÷*/?=])/y;
   const out = [];
   while (re.lastIndex < s.length) {
     const at = re.lastIndex;
@@ -120,28 +120,47 @@ export function targetOf(level) {
   return level.target === true || level.target === 'lit' || level.target === 'ON';
 }
 
+/** Where the gaps sit: 'left' of the = sign, 'right' of it, or 'both'. */
+export function gapSide(level) {
+  const toks = levelParts(level);
+  const eq = toks.indexOf('=');
+  if (eq < 0) return 'left';
+  const left = toks.slice(0, eq).includes('?');
+  const right = toks.slice(eq + 1).includes('?');
+  return left && right ? 'both' : right ? 'right' : 'left';
+}
+
 /**
  * Try a set of pieces (and switch settings) on a level.
- * Returns { ok, complete, fits, value }:
+ * Returns { ok, complete, fits, value, want }:
  *   complete: every gap has a piece
  *   fits:     the filled expression parses (e.g. AND can't start an expression)
- *   value:    what the machine computed
+ *   value:    what the machine computed (the left side, when the level has an = sign)
+ *   want:     what it had to make (the target, or the right side's value)
+ * A math level either has a target ("3 ? 4" makes 12) or its own = sign ("5 + ? = 3 + 6").
  */
 export function check(level, fills = [], switches = level.switches ?? {}) {
   const { world } = level;
   let k = 0;
   const toks = levelParts(level).map((t) => (t === '?' ? fills[k++] : t));
   if (toks.some((t) => t === undefined || t === null)) return { ok: false, complete: false };
+  const eq = toks.indexOf('=');
   let value;
+  let want;
   try {
-    value = evaluate(parse(toks, world), world, switches);
+    if (eq >= 0) {
+      value = evaluate(parse(toks.slice(0, eq), world), world, switches);
+      want = evaluate(parse(toks.slice(eq + 1), world), world, switches);
+    } else {
+      value = evaluate(parse(toks, world), world, switches);
+      want = targetOf(level);
+    }
   } catch (err) {
     return { ok: false, complete: true, fits: false, error: err.message };
   }
-  const target = targetOf(level);
   const ok =
-    world === 'math' ? Number.isFinite(value) && Math.abs(value - target) < 1e-9 : value === target;
-  return { ok, complete: true, fits: true, value, tokens: toks.map(normalize) };
+    world === 'math' ? Number.isFinite(value) && Number.isFinite(want) && Math.abs(value - want) < 1e-9 : value === want;
+  return { ok, complete: true, fits: true, value, want, tokens: toks.map(normalize) };
 }
 
 /** Every answer that works: gap fillings for drawer levels, switch settings for switch levels. */

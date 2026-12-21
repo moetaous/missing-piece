@@ -7,10 +7,10 @@ import { loadLanguages, pickLanguage, setLanguage, t } from './engine/i18n.js';
 import * as title from './scenes/title.js';
 import * as map from './scenes/map.js';
 import * as puzzle from './scenes/puzzle.js';
-import * as bridge from './scenes/bridge.js';
+import * as discover from './scenes/discover.js';
 import * as ending from './scenes/ending.js';
 
-const SCENES = { title, map, puzzle, bridge, ending };
+const SCENES = { title, map, puzzle, discover, ending };
 const W = 1280;
 const H = 800;
 
@@ -21,6 +21,7 @@ const irisEl = document.getElementById('iris');
 const game = {
   scale: 1,
   levels: [],
+  stages: [],
   fx: document.getElementById('fx'),
   overlay: document.getElementById('overlay'),
   lastInput: 'pointer',
@@ -54,7 +55,7 @@ const game = {
   play(id, from) {
     const level = game.level(id);
     if (!level) return;
-    return game.go(level.world === 'bridge' ? 'bridge' : 'puzzle', { id }, from);
+    return game.go(level.world === 'discover' ? 'discover' : 'puzzle', { id }, from);
   },
 
   applySettings() {
@@ -139,11 +140,15 @@ async function boot() {
   } catch (err) {
     console.error('[i18n]', err); // English keys still render as their key names; the game stays playable
   }
-  setLanguage(pickLanguage(save.settings.lang));
+  // A page that embeds the game (the landing page) can pass ?lang=en|fr|ar; the player's own saved choice still wins.
+  const urlLang = new URLSearchParams(location.search).get('lang');
+  setLanguage(pickLanguage(save.settings.lang || urlLang));
 
   try {
     const res = await fetch('levels.json');
-    game.levels = (await res.json()).levels;
+    const data = await res.json();
+    game.levels = data.levels;
+    game.stages = data.stages;
   } catch (err) {
     const p = document.createElement('p');
     p.className = 'boot-error';
@@ -153,11 +158,11 @@ async function boot() {
     return;
   }
 
-  // Dev shortcuts: ?level=M7 jumps straight to a level, ?scene=ending to a scene.
+  // Dev shortcuts: ?level=X2 jumps straight to a level, ?scene=ending to a scene.
   const q = new URLSearchParams(location.search);
   irisEl.style.display = 'block';
-  irisEl.style.background = '#1f2b4d';
-  if (q.get('level')) await go(game.level(q.get('level'))?.world === 'bridge' ? 'bridge' : 'puzzle', { id: q.get('level') }, null, { instant: true });
+  irisEl.style.background = '#2b2552';
+  if (q.get('level')) await go(game.level(q.get('level'))?.world === 'discover' ? 'discover' : 'puzzle', { id: q.get('level') }, null, { instant: true });
   else await go(q.get('scene') || 'title', {}, null, { instant: true });
 
   setTimeout(checkMail, 1500);

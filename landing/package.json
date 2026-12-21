@@ -3,7 +3,7 @@
   "private": true,
   "version": "0.0.0",
   "type": "module",
-  "description": "Landing page for Missing Piece. Separate from the game: nothing here is shipped in the app.",
+  "description": "Landing page for The Missing Spell. Separate from the game: nothing here is shipped in the app.",
   "scripts": {
     "copy-game": "rm -rf public/play && cp -R ../src public/play",
     "dev": "npm run copy-game && vite",

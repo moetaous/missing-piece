@@ -1,14 +1,37 @@
 // The game's own drawings, redrawn as React components (same shapes, same five colors).
 // Source of truth: ../src/art/*.js in the game. Nothing is imported from the game at runtime.
 import { useEffect, useRef, useState } from 'react';
+import { useI18n } from './i18n.jsx';
 
 export const C = {
-  night: '#1f2b4d',
-  lamp: '#ffcc5c',
-  brass: '#c4883a',
-  paper: '#f5ead3',
-  ink: '#2b2233',
+  night: '#2b2552',
+  lamp: '#ffcf66',
+  brass: '#5f9c8c',
+  paper: '#f3e6c8',
+  ink: '#211a30',
 };
+
+/** A five-point star path centred on (cx, cy). */
+export const star5 = (cx, cy, r, inner = r * 0.45) =>
+  'M' +
+  Array.from({ length: 10 }, (_, i) => {
+    const a = (i * Math.PI) / 5 - Math.PI / 2;
+    const rr = i % 2 ? inner : r;
+    return `${(cx + rr * Math.cos(a)).toFixed(1)},${(cy + rr * Math.sin(a)).toFixed(1)}`;
+  }).join('L') +
+  'Z';
+
+/** Pip's pointed hat, drawn over the head (viewBox 0 0 200 250). */
+function Hat() {
+  return (
+    <>
+      <path d="M46 50 Q100 30 154 50 Q100 60 46 50 Z" fill={C.night} {...ink} strokeWidth="4" />
+      <path d="M64 46 Q84 -6 126 -18 Q112 6 122 14 Q130 30 136 46 Q100 38 64 46 Z" fill={C.night} {...ink} strokeWidth="4.5" />
+      <path d="M70 40 Q100 34 132 40" fill="none" stroke={C.brass} strokeWidth="6" />
+      <path d="M90 22 l3 6 l6 1 l-5 4 l1 6 l-5 -3 l-5 3 l1 -6 l-5 -4 l6 -1 Z" fill={C.lamp} opacity=".9" />
+    </>
+  );
+}
 
 const ink = { stroke: C.ink, strokeLinecap: 'round', strokeLinejoin: 'round' };
 const reducedMotion = () => typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -41,7 +64,7 @@ export function useBoil() {
   }, []);
 }
 
-/* ---------- Bit ---------- */
+/* ---------- Pip (the code still calls it Bit) ---------- */
 
 const EYE_STROKE = { stroke: C.lamp, strokeWidth: 7, strokeLinecap: 'round', fill: 'none' };
 
@@ -74,9 +97,9 @@ function Eye({ mood, look }) {
 }
 
 /**
- * Bit, the small brass robot whose face is a screen showing one big eye.
- * `mood`: open | happy | confused | surprised | sleep. `bounce` changes → he hops (happy) or tilts (confused).
- * His pupil follows the pointer and he blinks every few seconds, like in the game.
+ * Pip, the little lantern sprite in a pointed hat, whose glass face shows one big eye.
+ * `mood`: open | happy | confused | surprised | sleep. `bounce` changes → Pip hops (happy) or tilts (confused).
+ * The pupil follows the pointer and Pip blinks every few seconds, like in the game.
  */
 export function Bit({ mood = 'open', bounce = 0, className = '', label }) {
   const svg = useRef(null);
@@ -147,39 +170,32 @@ export function Bit({ mood = 'open', bounce = 0, className = '', label }) {
       <ellipse cx="100" cy="240" rx="56" ry="9" fill={C.ink} opacity=".22" />
       <g className="bit-rig">
         <g className="boil">
-          <g fill="none" {...ink} strokeWidth="5">
-            <path d="M82 194 l-8 5 l16 5 l-16 5 l16 5 l-8 5" />
-            <path d="M118 194 l-8 5 l16 5 l-16 5 l16 5 l-8 5" />
-          </g>
-          <ellipse cx="80" cy="230" rx="17" ry="8" fill={C.ink} />
-          <ellipse cx="120" cy="230" rx="17" ry="8" fill={C.ink} />
+          <path d="M84 196 V222 M116 196 V222" fill="none" {...ink} strokeWidth="6" />
+          <path d="M64 232 Q66 220 84 220 Q92 222 92 232 Z" fill={C.ink} />
+          <path d="M136 232 Q134 220 116 220 Q108 222 108 232 Z" fill={C.ink} />
         </g>
         <g className="bit-torso">
           <g className="boil">
-            <rect x="88" y="128" width="24" height="12" fill={C.ink} />
-            <path d="M60 152 Q40 160 36 176" fill="none" {...ink} strokeWidth="5" />
-            <path d="M140 152 Q160 160 164 176" fill="none" {...ink} strokeWidth="5" />
-            <circle cx="35" cy="181" r="10" fill={C.brass} {...ink} strokeWidth="4" />
-            <circle cx="165" cy="181" r="10" fill={C.brass} {...ink} strokeWidth="4" />
-            <rect x="56" y="136" width="88" height="62" rx="20" fill={C.paper} {...ink} strokeWidth="4.5" />
-            <circle cx="100" cy="166" r="12" fill={C.brass} {...ink} strokeWidth="3.5" />
-            <path d="M100 166 L107 160" {...ink} strokeWidth="3" />
-            <circle cx="68" cy="148" r="2.6" fill={C.ink} />
-            <circle cx="132" cy="148" r="2.6" fill={C.ink} />
-            <circle cx="68" cy="186" r="2.6" fill={C.ink} />
-            <circle cx="132" cy="186" r="2.6" fill={C.ink} />
+            <path d="M64 150 Q42 158 38 176" fill="none" {...ink} strokeWidth="5" />
+            <path d="M136 150 Q158 158 162 176" fill="none" {...ink} strokeWidth="5" />
+            <circle cx="37" cy="181" r="9" fill={C.paper} {...ink} strokeWidth="4" />
+            <circle cx="163" cy="181" r="9" fill={C.paper} {...ink} strokeWidth="4" />
+            <path d="M70 134 H130 L148 202 Q100 212 52 202 Z" fill={C.night} {...ink} strokeWidth="4.5" />
+            <path d="M86 134 L100 168 L114 134" fill={C.paper} {...ink} strokeWidth="3.5" />
+            <circle cx="100" cy="174" r="8" fill={C.brass} {...ink} strokeWidth="3.5" />
+            <path d="M60 196 Q100 204 140 196" fill="none" stroke={C.brass} strokeWidth="5" />
           </g>
         </g>
         <g className="bit-head">
           <g className="boil">
-            <path d="M100 42 L100 20" {...ink} strokeWidth="4.5" />
-            <circle cx="36" cy="88" r="9" fill={C.brass} {...ink} strokeWidth="4" />
-            <circle cx="164" cy="88" r="9" fill={C.brass} {...ink} strokeWidth="4" />
-            <rect x="40" y="40" width="120" height="96" rx="28" fill={C.brass} {...ink} strokeWidth="4.5" />
-            <rect x="54" y="53" width="92" height="69" rx="20" fill={C.night} {...ink} strokeWidth="4" />
-            <path d="M62 66 Q66 59 75 58" stroke={C.paper} strokeWidth="4" strokeLinecap="round" fill="none" opacity=".3" />
+            <rect x="88" y="128" width="24" height="10" rx="3" fill={C.brass} {...ink} strokeWidth="3.5" />
+            <path d="M40 74 Q28 86 40 100 M160 74 Q172 86 160 100" fill="none" {...ink} strokeWidth="4.5" />
+            <rect x="40" y="44" width="120" height="92" rx="34" fill={C.brass} {...ink} strokeWidth="4.5" />
+            <rect x="54" y="56" width="92" height="66" rx="26" fill={C.night} {...ink} strokeWidth="4" />
+            <path d="M64 70 Q68 62 78 60" stroke={C.paper} strokeWidth="4" strokeLinecap="round" fill="none" opacity=".3" />
+            <Hat />
           </g>
-          <circle cx="100" cy="15" r="9" fill={mood === 'sleep' ? C.paper : C.lamp} {...ink} strokeWidth="4" />
+          <circle cx="126" cy="-18" r="8" fill={mood === 'sleep' ? C.paper : C.lamp} {...ink} strokeWidth="3.5" />
           <Eye mood={eyeMood} look={look} />
         </g>
       </g>
@@ -187,16 +203,14 @@ export function Bit({ mood = 'open', bounce = 0, className = '', label }) {
   );
 }
 
-/** Just Bit's head with a happy eye: the logo mark. */
+/** Just Pip's head and hat with a happy eye: the logo mark. */
 export function BitHead({ className = '' }) {
   return (
-    <svg viewBox="22 2 156 140" className={className} aria-hidden="true">
-      <path d="M100 42 L100 20" stroke={C.ink} strokeWidth="6" strokeLinecap="round" />
-      <circle cx="100" cy="15" r="10" fill={C.lamp} stroke={C.ink} strokeWidth="5" />
-      <circle cx="36" cy="88" r="10" fill={C.brass} stroke={C.ink} strokeWidth="5" />
-      <circle cx="164" cy="88" r="10" fill={C.brass} stroke={C.ink} strokeWidth="5" />
-      <rect x="40" y="40" width="120" height="96" rx="28" fill={C.brass} stroke={C.ink} strokeWidth="6" />
-      <rect x="54" y="53" width="92" height="69" rx="20" fill={C.night} stroke={C.ink} strokeWidth="5" />
+    <svg viewBox="22 -30 156 172" className={className} aria-hidden="true">
+      <rect x="40" y="44" width="120" height="92" rx="34" fill={C.brass} stroke={C.ink} strokeWidth="6" />
+      <rect x="54" y="56" width="92" height="66" rx="26" fill={C.night} stroke={C.ink} strokeWidth="5" />
+      <Hat />
+      <circle cx="126" cy="-18" r="9" fill={C.lamp} stroke={C.ink} strokeWidth="4" />
       <path d="M82 95 Q100 66 118 95" {...EYE_STROKE} strokeWidth="8" />
     </svg>
   );
@@ -204,16 +218,13 @@ export function BitHead({ className = '' }) {
 
 /* ---------- small props ---------- */
 
+/** The title emblem: a star with one point missing (the missing spell). Name kept for the code. */
 export function Jigsaw({ className = '' }) {
   return (
     <svg viewBox="0 0 100 100" className={className} aria-hidden="true">
       <g className="boil">
-        <path
-          d="M14 30 H36 Q32 14 46 12 Q60 14 56 30 H80 V52 Q94 48 94 62 Q94 76 80 72 V92 H14 V70 Q28 74 28 61 Q28 48 14 52 Z"
-          fill={C.brass}
-          {...ink}
-          strokeWidth="5"
-        />
+        <path d="M50 6 L61 37 L94 38 L68 58 L50 71 L23 90 L32 58 L6 38 L39 37 Z" fill={C.lamp} {...ink} strokeWidth="5" />
+        <path d="M68 58 L77 90 L50 71 Z" fill="none" {...ink} strokeWidth="3" strokeDasharray="5 6" />
       </g>
     </svg>
   );
@@ -236,26 +247,25 @@ export function Moth({ className = '' }) {
   );
 }
 
-/** Old Glim, the lighthouse. Drawn around its base centre (0,0), ~200 units tall. */
+/** The Lake Star tower. Drawn around its base centre (0,0), ~200 units tall. */
 export function Lighthouse({ lit = false, beam = lit }) {
+  const rays = Array.from({ length: 8 }, (_, i) => {
+    const a = (i * Math.PI) / 4;
+    const p = (d) => `${(Math.cos(a + d) * 320).toFixed(0)} ${(-172 + Math.sin(a + d) * 320).toFixed(0)}`;
+    return <path key={i} d={`M0 -172 L${p(-0.09)} L${p(0.09)} Z`} fill={C.lamp} opacity=".16" />;
+  });
   return (
     <g className={`glim ${lit ? 'lit' : ''}`}>
-      {beam && (
-        <g className="beam">
-          <path d="M0 -162 L-620 -250 L-620 -80 Z" fill={C.lamp} opacity=".2" />
-          <path d="M0 -162 L620 -250 L620 -80 Z" fill={C.lamp} opacity=".2" />
-        </g>
-      )}
-      <path d="M-70 4 Q-52 -24 -6 -20 Q42 -26 70 4 Z" fill={C.ink} />
-      <path d="M-26 -14 L-18 -140 H18 L26 -14 Z" fill={C.paper} {...ink} strokeWidth="4" />
-      <path d="M-24 -46 H24 L23 -70 H-23 Z" fill={C.ink} opacity=".85" />
-      <path d="M-21 -96 H21 L20 -118 H-20 Z" fill={C.ink} opacity=".85" />
-      <rect x="-9" y="-36" width="18" height="22" rx="9" fill={C.ink} />
-      <rect x="-27" y="-148" width="54" height="9" rx="2" fill={C.ink} />
-      {lit && <circle className="glim-halo" cx="0" cy="-162" r="46" fill={C.lamp} opacity=".35" />}
-      <rect x="-15" y="-177" width="30" height="30" rx="4" fill={lit ? C.lamp : C.night} {...ink} strokeWidth="4" />
-      <path d="M-5 -177 V-147 M5 -177 V-147" {...ink} strokeWidth="2.5" opacity=".6" />
-      <path d="M-21 -177 L0 -198 L21 -177 Z" fill={C.brass} {...ink} strokeWidth="4" />
+      {beam && <g className="beam">{rays}</g>}
+      <path d="M-78 4 Q-58 -26 -10 -22 Q46 -30 78 4 Z" fill={C.ink} />
+      <path d="M-24 -14 L-19 -128 H19 L24 -14 Z" fill={C.paper} {...ink} strokeWidth="4" />
+      <path d="M-23 -60 H23 M-21 -98 H21" stroke={C.ink} strokeWidth="3" opacity=".35" />
+      <path d="M-6 -80 Q0 -88 6 -80 V-68 H-6 Z" fill={C.ink} />
+      <path d="M-9 -14 V-30 Q0 -40 9 -30 V-14 Z" fill={C.ink} />
+      <path d="M-27 -128 H27 L22 -138 H-22 Z" fill={C.brass} {...ink} strokeWidth="3.5" />
+      {lit && <circle className="glim-halo" cx="0" cy="-172" r="48" fill={C.lamp} opacity=".35" />}
+      <path d="M-20 -138 L0 -196 L20 -138 Z" fill={C.night} {...ink} strokeWidth="4" />
+      <path d={star5(0, -172, 15)} fill={lit ? C.lamp : C.night} {...ink} strokeWidth="3.5" />
     </g>
   );
 }
@@ -356,6 +366,8 @@ const GATE_SHAPES = {
 
 /** Night-blue circuit-board gate plate (AND, OR, NOT). */
 export function GatePlate({ gate }) {
+  const { nt } = useI18n();
+  const word = nt(gate);
   return (
     <svg viewBox="0 0 130 92" className="pc pc-gate" aria-hidden="true">
       <g className="boil">
@@ -366,8 +378,8 @@ export function GatePlate({ gate }) {
       <g transform="translate(14 25) scale(.56)" fill="none" stroke={C.lamp} strokeWidth="6" strokeLinejoin="round" strokeLinecap="round">
         {GATE_SHAPES[gate]}
       </g>
-      <text x="88" y="45" className="glyph-gate">
-        {gate}
+      <text x="88" y="45" className="glyph-gate" style={word.length > 2 ? { fontSize: 19 } : undefined}>
+        {word}
       </text>
     </svg>
   );

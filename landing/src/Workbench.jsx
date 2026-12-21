@@ -1,14 +1,15 @@
-// A playable taste of the game: three real machines from the level list (M1, M3, L2).
+// A playable taste of the game: three real spells from the level list (S2, T2, O2).
 // Drag a piece into the gap, or click it / press Enter. Answers are evaluated, never matched,
 // exactly like the game's checker, so a wrong piece shows what it would have made.
 import { useEffect, useRef, useState } from 'react';
 import { Bit, OpCoin, GatePlate, Bulb } from './art.jsx';
 import { sfx, sound } from './sfx.js';
+import { useI18n } from './i18n.jsx';
 
 const MACHINES = [
-  { id: 'M1', name: 'The Kettle', world: 'The Tinkery', a: 3, b: 4, want: 7, drawer: ['+', '−'] },
-  { id: 'M3', name: 'Gear Press', world: 'The Tinkery', a: 3, b: 4, want: 12, drawer: ['+', '−', '×'] },
-  { id: 'L2', name: 'Stair Light', world: 'The Lantern Room', a: true, b: false, want: false, drawer: ['AND', 'OR'], logic: true },
+  { id: 'S2', world: 'tinkery', a: 9, b: 4, want: 5, drawer: ['+', '−'] },
+  { id: 'T2', world: 'tinkery', a: 3, b: 4, want: 12, drawer: ['+', '−', '×'] },
+  { id: 'O2', world: 'lantern', a: true, b: false, want: true, drawer: ['AND', 'OR'], logic: true },
 ];
 
 const SPOKEN = { '+': 'plus', '−': 'minus', '×': 'times', '÷': 'divided by', AND: 'AND', OR: 'OR' };
@@ -29,11 +30,12 @@ const show = (v) => (typeof v === 'boolean' ? (v ? 'lit' : 'dark') : String(Math
 const onoff = (v) => (v ? 'ON' : 'OFF');
 
 function Value({ v, logic }) {
+  const { nt } = useI18n();
   if (logic) {
     return (
       <span className={`drum onoff ${v ? 'on' : 'off'}`}>
         <i />
-        {onoff(v)}
+        {nt(onoff(v))}
       </span>
     );
   }
@@ -41,6 +43,7 @@ function Value({ v, logic }) {
 }
 
 function Piece({ token, logic, gapRef, onDrop, hint, disabled }) {
+  const { t, g, nt } = useI18n();
   const el = useRef(null);
   const drag = useRef(null);
 
@@ -100,7 +103,7 @@ function Piece({ token, logic, gapRef, onDrop, hint, disabled }) {
       onPointerCancel={up}
       onClick={click}
       disabled={disabled}
-      aria-label={`${SPOKEN[token]} piece. Drop it in the gap.`}
+      aria-label={t('bench.piece', { name: logic ? nt(token) : g(`spoken.${token}`) })}
     >
       {logic ? <GatePlate gate={token} /> : <OpCoin op={token} />}
     </button>
@@ -121,6 +124,9 @@ export default function Workbench({ downloadHref, downloadLabel }) {
   const machineRef = useRef(null);
   const timers = useRef([]);
 
+  const { t, g, nt, rtl } = useI18n();
+  const name = (mm) => g(`levels.${mm.id}.name`);
+  const shown = (v) => (typeof v === 'boolean' ? g(v ? 'puzzle.lit' : 'puzzle.dark') : show(v));
   const m = MACHINES[idx];
   const later = (fn, ms) => timers.current.push(setTimeout(fn, ms));
   useEffect(() => () => timers.current.forEach(clearTimeout), []);
@@ -137,15 +143,15 @@ export default function Workbench({ downloadHref, downloadLabel }) {
       setState('solved');
       setMood('happy');
       setBounce((n) => n + 1);
-      setAnnounce(`It fits! ${m.logic ? `${onoff(m.a)} ${op} ${onoff(m.b)} is ${show(m.want)}` : `${m.a} ${SPOKEN[op]} ${m.b} equals ${m.want}`}.`);
+      setAnnounce(t('bench.fits', { expr: m.logic ? `${nt(onoff(m.a))} ${nt(op)} ${nt(onoff(m.b))} = ${shown(m.want)}` : `${m.a} ${g(`spoken.${op}`)} ${m.b} ${t('bench.equals')} ${m.want}` }));
     } else {
       sfx.boing();
       setState('wrong');
-      setTicket(show(got));
+      setTicket(shown(got));
       setMood('confused');
       setBounce((n) => n + 1);
       setMisses((n) => n + 1);
-      setAnnounce(`Doesn't fit: that makes ${show(got)}. Try another piece.`);
+      setAnnounce(t('bench.wrong', { v: shown(got) }));
       machineRef.current?.animate(
         [{ transform: 'translateX(0)' }, { transform: 'translateX(-7px)' }, { transform: 'translateX(6px)' }, { transform: 'translateX(-4px)' }, { transform: 'translateX(0)' }],
         { duration: 380 },
@@ -169,7 +175,7 @@ export default function Workbench({ downloadHref, downloadLabel }) {
     if (idx < MACHINES.length - 1) {
       setIdx(idx + 1);
       setState('idle');
-      setAnnounce(`Next machine: ${MACHINES[idx + 1].name}.`);
+      setAnnounce(t('bench.nextAnnounce', { name: name(MACHINES[idx + 1]) }));
     } else {
       setState('done');
       setMood('happy');
@@ -190,43 +196,40 @@ export default function Workbench({ downloadHref, downloadLabel }) {
     if (v) sfx.chirp();
   };
 
-  const chalk = placed && state === 'solved' ? (m.logic ? `${onoff(m.a)} ${placed} ${onoff(m.b)} = ${show(m.want)}` : `${m.a} ${placed} ${m.b} = ${m.want}`) : '';
+  const chalk = placed && state === 'solved' ? (m.logic ? `${nt(onoff(m.a))} ${nt(placed)} ${nt(onoff(m.b))} = ${shown(m.want)}` : `${m.a} ${placed} ${m.b} = ${m.want}`) : '';
 
   return (
     <div className={`bench ${m.logic ? 'is-logic' : ''}`}>
       <div className="bench-top">
         <div className="bench-tag">
           <small>
-            {m.world} · machine {idx + 1} of {MACHINES.length}
+            {t('bench.machineOf', { world: t(`bench.${m.world}`), n: idx + 1, total: MACHINES.length })}
           </small>
-          <b>{state === 'done' ? 'All three fixed!' : m.name}</b>
+          <b>{state === 'done' ? t('bench.allFixed') : name(m)}</b>
         </div>
         <button type="button" className={`sound-toggle ${soundOn ? 'on' : ''}`} onClick={toggleSound} aria-pressed={soundOn}>
           <span className="onoff">
             <i />
           </span>
-          Sound {soundOn ? 'on' : 'off'}
+          {t(soundOn ? 'bench.soundOn' : 'bench.soundOff')}
         </button>
       </div>
 
       <div className="bench-stage">
         <div className="bench-bit">
-          <Bit mood={mood} bounce={bounce} label={`Bit looks ${mood === 'happy' ? 'delighted' : mood === 'confused' ? 'puzzled' : 'curious'}`} />
+          <Bit mood={mood} bounce={bounce} label={t(mood === 'happy' ? 'bench.bitHappy' : mood === 'confused' ? 'bench.bitConfused' : 'bench.bitOpen')} />
         </div>
 
         {state === 'done' ? (
           <div className="bench-done">
-            <p className="chalk-line">You fixed 3 of the 17 machines.</p>
-            <p>
-              The rest of the workshop, Bit's Eye, and the whole Lantern Room are waiting in the game, and so is the
-              lighthouse.
-            </p>
+            <p className="chalk-line">{t('bench.doneTitle')}</p>
+            <p>{t('bench.doneBody')}</p>
             <div className="actions">
               <a className="button" href={downloadHref}>
                 {downloadLabel}
               </a>
               <button type="button" className="quiet-link" onClick={restart}>
-                Play these again
+                {t('bench.again')}
               </button>
             </div>
           </div>
@@ -236,7 +239,7 @@ export default function Workbench({ downloadHref, downloadLabel }) {
               <div className="machine-lamp">
                 <Bulb lit={state === 'solved'} />
               </div>
-              <div className="equation" aria-label={`${m.logic ? onoff(m.a) : m.a}, gap, ${m.logic ? onoff(m.b) : m.b}, equals ${show(m.want)}`}>
+              <div className="equation" dir={m.logic && rtl ? 'rtl' : 'ltr'} aria-label={`${m.logic ? nt(onoff(m.a)) : m.a}, ${t('bench.gap')}, ${m.logic ? nt(onoff(m.b)) : m.b}, ${t('bench.equals')} ${shown(m.want)}`}>
                 <Value v={m.a} logic={m.logic} />
                 <span
                   ref={gapRef}
@@ -250,7 +253,7 @@ export default function Workbench({ downloadHref, downloadLabel }) {
                 {m.logic ? (
                   <span className={`drum onoff want ${m.want ? 'on' : 'off'}`}>
                     <i />
-                    {show(m.want)}
+                    {shown(m.want)}
                   </span>
                 ) : (
                   <span className="drum want">{m.want}</span>
@@ -258,12 +261,12 @@ export default function Workbench({ downloadHref, downloadLabel }) {
               </div>
               {ticket && (
                 <div className="ticket" role="presentation">
-                  doesn’t fit · got <b>{ticket}</b>
+                  {t('bench.got')} <b>{ticket}</b>
                 </div>
               )}
             </div>
 
-            <div className="drawer" role="group" aria-label="The drawer of pieces">
+            <div className="drawer" role="group" aria-label={t('bench.drawer')}>
               {m.drawer.map((op) => (
                 <Piece
                   key={`${m.id}-${op}`}
@@ -282,18 +285,18 @@ export default function Workbench({ downloadHref, downloadLabel }) {
         <div className="chalkboard" aria-hidden={!chalk}>
           {chalk ? (
             <p className="chalk-line" key={chalk}>
-              {[...chalk].map((ch, i) => (
+              {(rtl ? chalk.match(/\s+|\S+/g) : [...chalk]).map((ch, i) => (
                 <span key={i} style={{ animationDelay: `${i * 45}ms` }}>
-                  {ch === ' ' ? '\u00a0' : ch}
+                  {/^\s+$/.test(ch) ? '\u00a0' : ch}
                 </span>
               ))}
             </p>
           ) : (
-            <p className="chalk-hint">{state === 'done' ? 'the light is next…' : 'drop a piece in the gap'}</p>
+            <p className="chalk-hint">{t(state === 'done' ? 'bench.lightNext' : 'bench.hint')}</p>
           )}
           {state === 'solved' && (
             <button type="button" className="button button-small next-btn" onClick={next}>
-              {idx < MACHINES.length - 1 ? 'Next machine →' : 'Finish'}
+              {idx < MACHINES.length - 1 ? t('bench.next') : t('bench.finish')} <span aria-hidden="true">{rtl ? '←' : '→'}</span>
             </button>
           )}
         </div>

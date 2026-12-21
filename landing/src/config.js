@@ -20,36 +20,15 @@ export const VERSION = __GAME_VERSION__;
 
 const base = `https://github.com/${RELEASE.repo}/releases`;
 
-// File names are the ones tauri-action uploads (GitHub turns the space in "Missing Piece" into a dot).
+// File names are the ones tauri-action uploads (GitHub turns the spaces in "The Missing Spell" into dots).
 export const LINKS = {
   releases: base,
-  mac: `${base}/download/v${VERSION}/Missing.Piece_${VERSION}_universal.dmg`,
-  windows: `${base}/download/v${VERSION}/Missing.Piece_${VERSION}_x64-setup.exe`,
+  mac: `${base}/download/v${VERSION}/The.Missing.Spell_${VERSION}_universal.dmg`,
+  windows: `${base}/download/v${VERSION}/The.Missing.Spell_${VERSION}_x64-setup.exe`,
 };
 
+// Words for each platform (chip, file type, requirements) are in strings.js under download.mac_ / windows_.
 export const PLATFORMS = [
-  {
-    id: 'mac',
-    name: 'macOS',
-    file: 'Disk image (.dmg)',
-    href: LINKS.mac,
-    chip: 'Universal: Apple silicon + Intel',
-    needs: [
-      ['System', 'macOS 11 Big Sur or later'],
-      ['Chip', 'Apple silicon (M1 and newer) or Intel'],
-      ['Install', 'Open the .dmg, drag Missing Piece to Applications'],
-    ],
-  },
-  {
-    id: 'windows',
-    name: 'Windows',
-    file: 'Installer (.exe)',
-    href: LINKS.windows,
-    chip: '64-bit · no admin rights needed',
-    needs: [
-      ['System', 'Windows 10 or 11, 64-bit'],
-      ['Runtime', 'Microsoft Edge WebView2 (built into Windows 11; the installer adds it if missing)'],
-      ['Install', 'Run the setup; it installs just for you'],
-    ],
-  },
+  { id: 'mac', name: 'macOS', href: LINKS.mac, needs: [['system', 'system'], ['chip', 'cpu'], ['install', 'install']] },
+  { id: 'windows', name: 'Windows', href: LINKS.windows, needs: [['system', 'system'], ['runtime', 'runtime'], ['install', 'install']] },
 ];

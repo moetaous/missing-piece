@@ -149,7 +149,7 @@ export function odometer(el, final, { delay = 0, ticks = true } = {}) {
 export function iris(el, x, y, closing) {
   el.style.display = 'block';
   if (motion.reduced) {
-    el.style.background = '#1f2b4d';
+    el.style.background = '#2b2552';
     return tween(160, (t) => {
       el.style.opacity = String(closing ? t : 1 - t);
     }, ease.linear).then(() => {
@@ -162,7 +162,7 @@ export function iris(el, x, y, closing) {
     closing ? 460 : 520,
     (e) => {
       const r = Math.max(0, (closing ? 1 - e : e) * R);
-      el.style.background = `radial-gradient(circle at ${x}px ${y}px, transparent ${r}px, #2b2233 ${r}px, #2b2233 ${r + 9}px, #1f2b4d ${r + 9}px)`;
+      el.style.background = `radial-gradient(circle at ${x}px ${y}px, transparent ${r}px, #211a30 ${r}px, #211a30 ${r + 9}px, #2b2552 ${r + 9}px)`;
     },
     closing ? ease.inOutSine : ease.outCubic,
   ).then(() => {

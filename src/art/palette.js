@@ -1,10 +1,11 @@
 // The five colors. Nothing else is allowed on screen (shades come from opacity).
+// Hollowmere: violet night, candle gold, verdigris bronze, parchment, ink.
 export const C = {
-  night: '#1f2b4d',
-  lamp: '#ffcc5c',
-  brass: '#c4883a',
-  paper: '#f5ead3',
-  ink: '#2b2233',
+  night: '#2b2552',
+  lamp: '#ffcf66',
+  brass: '#5f9c8c',
+  paper: '#f3e6c8',
+  ink: '#211a30',
 };
 
 /** Small seeded RNG so hand-placed details (stars, cork specks) are stable between frames and launches. */

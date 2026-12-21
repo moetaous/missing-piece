@@ -1,4 +1,3 @@
-// Bit: a small brass fix-it robot whose face is a screen showing one big eye.
 import { C } from './palette.js';
 import { sfx } from '../engine/audio.js';
 import { motion } from '../engine/juice.js';
@@ -21,59 +20,61 @@ const EYE = {
      <path d="M80 62 L108 68" ${EYE_STROKE} stroke-width="5"/>`,
 };
 
+// Pip: a little lantern sprite in a pointed hat. Its glass face shows one big eye.
+// (Code still calls it "bit": the class names and hooks did not change.)
+const HAT = (ink) => `
+  <path d="M46 50 Q100 30 154 50 Q100 60 46 50 Z" fill="${C.night}" ${ink} stroke-width="4"/>
+  <path d="M64 46 Q84 -6 126 -18 Q112 6 122 14 Q130 30 136 46 Q100 38 64 46 Z" fill="${C.night}" ${ink} stroke-width="4.5"/>
+  <path d="M70 40 Q100 34 132 40" fill="none" stroke="${C.brass}" stroke-width="6"/>
+  <path d="M90 22 l3 6 l6 1 l-5 4 l1 6 l-5 -3 l-5 3 l1 -6 l-5 -4 l6 -1 Z" fill="${C.lamp}" opacity=".9"/>`;
+
 export function bitSVG({ asleep = false } = {}) {
   const ink = `stroke="${C.ink}" stroke-linecap="round" stroke-linejoin="round"`;
   return `<svg class="bit-svg" viewBox="0 0 200 250" aria-hidden="true">
     <ellipse class="bit-shadow" cx="100" cy="240" rx="56" ry="9" fill="${C.ink}" opacity=".22"/>
     <g class="bit-rig">
       <g class="boil">
-        <g fill="none" ${ink} stroke-width="5">
-          <path d="M82 194 l-8 5 l16 5 l-16 5 l16 5 l-8 5"/>
-          <path d="M118 194 l-8 5 l16 5 l-16 5 l16 5 l-8 5"/>
-        </g>
-        <ellipse cx="80" cy="230" rx="17" ry="8" fill="${C.ink}"/>
-        <ellipse cx="120" cy="230" rx="17" ry="8" fill="${C.ink}"/>
+        <path d="M84 196 V222 M116 196 V222" fill="none" ${ink} stroke-width="6"/>
+        <path d="M64 232 Q66 220 84 220 Q92 222 92 232 Z" fill="${C.ink}"/>
+        <path d="M136 232 Q134 220 116 220 Q108 222 108 232 Z" fill="${C.ink}"/>
       </g>
       <g class="bit-torso">
         <g class="boil">
-          <rect x="88" y="128" width="24" height="12" fill="${C.ink}"/>
-          <path class="bit-arm" d="M60 152 Q40 160 36 176" fill="none" ${ink} stroke-width="5"/>
-          <path class="bit-arm" d="M140 152 Q160 160 164 176" fill="none" ${ink} stroke-width="5"/>
-          <circle cx="35" cy="181" r="10" fill="${C.brass}" ${ink} stroke-width="4"/>
-          <circle cx="165" cy="181" r="10" fill="${C.brass}" ${ink} stroke-width="4"/>
-          <rect x="56" y="136" width="88" height="62" rx="20" fill="${C.paper}" ${ink} stroke-width="4.5"/>
-          <circle cx="100" cy="166" r="12" fill="${C.brass}" ${ink} stroke-width="3.5"/>
-          <path d="M100 166 L107 160" ${ink} stroke-width="3"/>
-          <circle cx="68" cy="148" r="2.6" fill="${C.ink}"/><circle cx="132" cy="148" r="2.6" fill="${C.ink}"/>
-          <circle cx="68" cy="186" r="2.6" fill="${C.ink}"/><circle cx="132" cy="186" r="2.6" fill="${C.ink}"/>
+          <path class="bit-arm" d="M64 150 Q42 158 38 176" fill="none" ${ink} stroke-width="5"/>
+          <path class="bit-arm" d="M136 150 Q158 158 162 176" fill="none" ${ink} stroke-width="5"/>
+          <circle cx="37" cy="181" r="9" fill="${C.paper}" ${ink} stroke-width="4"/>
+          <circle cx="163" cy="181" r="9" fill="${C.paper}" ${ink} stroke-width="4"/>
+          <path d="M70 134 H130 L148 202 Q100 212 52 202 Z" fill="${C.night}" ${ink} stroke-width="4.5"/>
+          <path d="M86 134 L100 168 L114 134" fill="${C.paper}" ${ink} stroke-width="3.5"/>
+          <circle cx="100" cy="174" r="8" fill="${C.brass}" ${ink} stroke-width="3.5"/>
+          <path d="M60 196 Q100 204 140 196" fill="none" stroke="${C.brass}" stroke-width="5"/>
         </g>
       </g>
       <g class="bit-head">
         <g class="boil">
-          <path d="M100 42 L100 20" ${ink} stroke-width="4.5"/>
-          <circle cx="36" cy="88" r="9" fill="${C.brass}" ${ink} stroke-width="4"/>
-          <circle cx="164" cy="88" r="9" fill="${C.brass}" ${ink} stroke-width="4"/>
-          <rect x="40" y="40" width="120" height="96" rx="28" fill="${C.brass}" ${ink} stroke-width="4.5"/>
-          <rect x="54" y="53" width="92" height="69" rx="20" fill="${C.night}" ${ink} stroke-width="4"/>
-          <path d="M62 66 Q66 59 75 58" stroke="${C.paper}" stroke-width="4" stroke-linecap="round" fill="none" opacity=".3"/>
+          <rect x="88" y="128" width="24" height="10" rx="3" fill="${C.brass}" ${ink} stroke-width="3.5"/>
+          <path d="M40 74 Q28 86 40 100 M160 74 Q172 86 160 100" fill="none" ${ink} stroke-width="4.5"/>
+          <rect x="40" y="44" width="120" height="92" rx="34" fill="${C.brass}" ${ink} stroke-width="4.5"/>
+          <rect x="54" y="56" width="92" height="66" rx="26" fill="${C.night}" ${ink} stroke-width="4"/>
+          <path d="M64 70 Q68 62 78 60" stroke="${C.paper}" stroke-width="4" stroke-linecap="round" fill="none" opacity=".3"/>
+          ${HAT(ink)}
         </g>
-        <circle class="bit-bulb ${asleep ? '' : 'on'}" cx="100" cy="15" r="9" fill="${C.paper}" ${ink} stroke-width="4"/>
+        <circle class="bit-bulb ${asleep ? '' : 'on'}" cx="126" cy="-18" r="8" fill="${C.paper}" ${ink} stroke-width="3.5"/>
         <g class="bit-eye">${asleep ? EYE.sleep() : EYE.open()}</g>
       </g>
     </g>
   </svg>`;
 }
 
-/** Just the head, for the corkboard sticker. */
+/** Just the head (with its hat), for map stickers. */
 export function bitHeadSVG() {
-  return `<svg viewBox="22 2 156 140" class="bit-head-svg" aria-hidden="true">
+  const ink = `stroke="${C.ink}" stroke-linecap="round" stroke-linejoin="round"`;
+  return `<svg viewBox="22 -30 156 172" class="bit-head-svg" aria-hidden="true">
     <g class="boil">
-      <path d="M100 42 L100 20" stroke="${C.ink}" stroke-width="5" stroke-linecap="round"/>
-      <circle cx="100" cy="15" r="9" fill="${C.lamp}" stroke="${C.ink}" stroke-width="4"/>
-      <circle cx="36" cy="88" r="9" fill="${C.brass}" stroke="${C.ink}" stroke-width="4"/>
-      <circle cx="164" cy="88" r="9" fill="${C.brass}" stroke="${C.ink}" stroke-width="4"/>
-      <rect x="40" y="40" width="120" height="96" rx="28" fill="${C.brass}" stroke="${C.ink}" stroke-width="5"/>
-      <rect x="54" y="53" width="92" height="69" rx="20" fill="${C.night}" stroke="${C.ink}" stroke-width="4"/>
+      <rect x="40" y="44" width="120" height="92" rx="34" fill="${C.brass}" ${ink} stroke-width="5"/>
+      <rect x="54" y="56" width="92" height="66" rx="26" fill="${C.night}" ${ink} stroke-width="4"/>
+      ${HAT(ink)}
+      <circle cx="126" cy="-18" r="8" fill="${C.lamp}" ${ink} stroke-width="3.5"/>
     </g>
     ${EYE.happy()}
   </svg>`;

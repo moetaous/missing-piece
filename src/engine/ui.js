@@ -18,6 +18,9 @@ const TOGGLES = [
 const onOff = (on) => `<span class="onoff ${on ? 'on' : 'off'}"><i></i>${t(on ? 'common.on' : 'common.off')}</span>`;
 
 /** The desk drawer. opts.onReset() runs after progress is erased. */
+// Under the name tile: the player's name (cut short), or a plus when there is none yet.
+const nameState = () => `<span class="onoff name-state">✎ ${save.name ? escapeHTML(save.name.length > 7 ? `${save.name.slice(0, 6)}…` : save.name) : '+'}</span>`;
+
 export function settingsDrawer(game, { onReset } = {}) {
   const el = document.createElement('div');
   el.className = 'desk-drawer';
@@ -28,8 +31,10 @@ export function settingsDrawer(game, { onReset } = {}) {
         return `<button class="toy" data-key="${x.key}" role="switch" aria-checked="${on}" aria-label="${t(x.label)}">
           ${TOYS[x.toy || x.key]}<span class="toy-label">${t(x.label)}</span>${onOff(on)}</button>`;
       }).join('')}
+      <button class="toy toy-name" aria-label="${t('title.changeName')}">
+        ${TOYS.name}<span class="toy-label">${t('drawer.name')}</span>${nameState()}</button>
       <button class="toy toy-reset" aria-label="${t('drawer.eraseAria')}">
-        ${TOYS.reset}<span class="toy-label">${t('drawer.erase')}</span><span class="onoff blank"></span></button>
+        ${TOYS.reset}<span class="toy-label">${t('drawer.eraseShort')}</span><span class="onoff hold-state">${t('drawer.hold')}</span></button>
     </div>
     <button class="dd-front" aria-expanded="false" aria-label="${t('drawer.front')}">${drawerFrontSVG()}</button>`;
 
@@ -63,6 +68,14 @@ export function settingsDrawer(game, { onReset } = {}) {
         { duration: motion.reduced ? 1 : 380 },
       );
     });
+  });
+
+  // Change the player's name: the name question, filled in with the current name.
+  const nameBtn = el.querySelector('.toy-name');
+  nameBtn.addEventListener('click', async () => {
+    sfx.paper();
+    await askName(el.closest('.scene') || el.parentElement, { edit: true });
+    nameBtn.querySelector('.name-state').outerHTML = nameState();
   });
 
   // Hold-to-erase: no confirmation dialog, just a deliberate 1.6 s press.
@@ -259,4 +272,47 @@ export function languageTags(game, { onPick }) {
     });
   });
   return { el };
+}
+
+const escapeHTML = (str) => str.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+
+/**
+ * Pip introduces itself, tells the story in two lines and asks the player's name (skippable).
+ * With `edit`, it is just the name question, filled in with the current name; Cancel keeps it.
+ */
+export function askName(scene, { edit = false } = {}) {
+  const card = document.createElement('form');
+  card.className = 'name-card';
+  card.innerHTML = `
+    <div class="name-paper">
+      ${edit ? '' : `<p class="name-hello">${t('story.hello')}</p><p class="name-plea">${t('story.plea')}</p>`}
+      <label class="name-ask" for="mp-name">${t('story.ask')}</label>
+      <input id="mp-name" class="name-input" maxlength="18" autocomplete="off" spellcheck="false" placeholder="${t('story.placeholder')}" />
+      <div class="name-buttons">
+        <button type="button" class="name-skip">${t(edit ? 'adventure.close' : 'story.skip')}</button>
+        <button type="submit" class="name-ok">${edit ? 'OK' : t('story.ok')}</button>
+      </div>
+    </div>`;
+  scene.appendChild(card);
+  const input = card.querySelector('input');
+  if (edit) input.value = save.name;
+  setTimeout(() => input.focus({ preventScroll: true }), 50);
+  return new Promise((resolve) => {
+    const done = (name) => {
+      save.setName(name);
+      card.classList.add('closing');
+      setTimeout(() => card.remove(), 250);
+      resolve();
+    };
+    card.addEventListener('submit', (e) => {
+      e.preventDefault();
+      done(input.value);
+    });
+    card.querySelector('.name-skip').addEventListener('click', () => {
+      if (!edit) return done('');
+      card.classList.add('closing');
+      setTimeout(() => card.remove(), 250);
+      resolve();
+    });
+  });
 }

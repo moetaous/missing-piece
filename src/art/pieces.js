@@ -50,7 +50,7 @@ export function pieceSVG(kind, token, { fixed = false } = {}) {
       <text x="50" y="49" class="glyph glyph-num">${token}</text>
     </svg>`;
   }
-  // gate plate
+  // gate plate: the gate word, and under it what it means in kid words (both / either / opposite)
   return `<svg viewBox="0 0 130 92" class="pc pc-gate" aria-hidden="true">
     <g class="boil">
       <rect x="5" y="13" width="120" height="76" rx="16" fill="${C.ink}"/>
@@ -59,7 +59,8 @@ export function pieceSVG(kind, token, { fixed = false } = {}) {
       ${fixed ? bolts([[18, 19], [112, 19], [18, 69], [112, 69]]) : ''}
     </g>
     <g transform="translate(14 25) scale(.56)">${gateGlyph(token, { sw: 6 })}</g>
-    <text x="88" y="45" class="glyph glyph-gate">${nt(token)}</text>
+    <text x="88" y="38" class="glyph glyph-gate">${nt(token)}</text>
+    <text x="65" y="66" class="glyph glyph-gate-sub">${t(`gateWord.${token}`)}</text>
   </svg>`;
 }
 
